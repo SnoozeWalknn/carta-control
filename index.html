@@ -168,7 +168,7 @@ body:has(#pcwin) .screen{padding-top:38px!important}
 /* Interactive volumetric thermal plot + 3-column axis */
 #s-heat #dial.hg-hero .hg-lens{
   position:relative!important;pointer-events:auto!important;
-  cursor:ns-resize;touch-action:none;border-radius:14px;overflow:hidden;
+  cursor:ns-resize;touch-action:none;border-radius:14px;overflow:visible;
 }
 #s-heat #dial.hg-hero .hg-svg{
   display:block!important;width:100%!important;height:auto!important;max-height:178px!important;
@@ -215,7 +215,11 @@ body:has(#pcwin) .screen{padding-top:38px!important}
 #s-heat #dial.hg-hero .lrow .val .len{
   width:42px!important;min-width:42px!important;height:34px!important;line-height:34px!important;
   text-align:right!important;padding-right:2px!important;font-family:var(--disp)!important;
-  font-size:17px!important;font-weight:600!important;
+  font-size:17px!important;font-weight:600!important;border:0!important;background:transparent!important;
+  box-shadow:none!important;outline:none!important;
+}
+#s-heat #dial.hg-hero .lrow .val .len:focus,#s-heat #dial.hg-hero .lrow .val .len:focus-visible{
+  border:0!important;box-shadow:none!important;outline:none!important;
 }
 #s-heat .lrow .mini,.stepbtn{
   width:36px!important;height:36px!important;min-width:36px!important;min-height:36px!important;
@@ -229,7 +233,16 @@ body:has(#pcwin) .screen{padding-top:38px!important}
 #s-heat .lrow .mini:active,.stepbtn:active{transform:scale(.88)!important}
 
 /* Strip micro-clutter between Chamber card and Preset rail */
-#s-heat .cap,#s-heat .pre-h,#s-heat #pSaveRow{display:none!important}
+#s-heat .cap{display:none!important}
+#s-heat .pre-h{display:flex!important;align-items:center!important;justify-content:flex-end!important;width:100%!important;margin:-4px 0 -2px!important}
+#s-heat #pSaveRow{display:flex!important;justify-content:flex-end!important;margin:0!important}
+#s-heat #pSaveRow>#hsavePresets{
+  height:30px!important;min-height:30px!important;padding:0 12px!important;
+  border-radius:999px!important;background:rgba(255,255,255,.06)!important;
+  border:1px solid var(--bd)!important;color:var(--mut)!important;
+  font-family:var(--body)!important;font-size:12.5px!important;font-weight:500!important;
+}
+#s-heat #pSaveRow>#hsavePresets:hover{color:var(--fg)!important;border-color:var(--hi)!important}
 
 /* Machined 5-Preset Rail with Elastic Bounce-Gliding Pill */
 #s-heat #presets.presets.seg{
@@ -261,7 +274,9 @@ body:has(#pcwin) .screen{padding-top:38px!important}
 body:has(#dial.unset) .v27-pre-pill{opacity:0!important}
 
 /* Clean v2 Primary Pill CTA (strip verbose hint clutter) */
-#s-heat #heatHint,#s-heat #hnow,#s-heat #hlive{display:none!important}
+#s-heat #heatHint,#s-heat #hlive{display:none!important}
+#s-heat #hnow{font-size:12.5px!important;color:var(--mut)!important;text-align:center!important;margin:2px 0 0!important}
+#s-heat #hnow:empty{display:none!important}
 #s-heat #htGo{gap:8px!important;margin-top:2px!important}
 #s-heat #hactions{gap:8px!important}
 #s-heat #hconnect,#s-heat #hset,#s-heat #startBtn{
@@ -373,9 +388,12 @@ body:has(#dial.unset) .v27-pre-pill{opacity:0!important}
   font-family:var(--disp)!important;font-size:12px!important;font-weight:600!important;
 }
 #s-led .mlcard .ml-fav{
-  position:static!important;width:26px!important;height:26px!important;
+  position:relative!important;top:auto!important;right:auto!important;inset:auto!important;
+  width:28px!important;height:28px!important;min-height:28px!important;
   background:transparent!important;border:0!important;
+  display:grid!important;place-items:center!important;
 }
+#s-led .mlcard .ml-fav::before,#s-led .mlcard .ml-fav::after{display:none!important;content:none!important}
 
 /* ============================================================
    v2 LOG SCREEN (#s-hist) — KPI Strip + Staggered Bars + Sparklines
@@ -981,7 +999,7 @@ Nothing was changed — your Carta keeps the firmware it had.`+l,o("fwAgain").hi
 
     // Sync right-aligned Chamber state label + 3-column axis target
     if (metaB) {
-      metaB.textContent = isReady ? "Ready" : isHeat ? "Heating" : numMatch ? "Idle" : "Chamber";
+      metaB.textContent = isReady ? "Ready" : isHeat ? "Heating" : numMatch ? "Idle" : "Offline";
       document.documentElement.style.setProperty("--v29-state-col", isReady ? "#34d399" : isHeat ? "#ff823a" : "#f5f3ed");
     }
     if (axisMid) {
@@ -1042,46 +1060,56 @@ Nothing was changed — your Carta keeps the firmware it had.`+l,o("fwAgain").hi
   });
   syncTelemetry();
 
-  // Volumetric Thermal Particles Loop (runs only on Heat while heating/ready)
-  function tickParticles() {
-    if (pCanvas && pCtx && !reduced) {
-      var heatOn = $("s-heat") && $("s-heat").classList.contains("on");
-      var w = lens.clientWidth, h = lens.clientHeight;
-      if (heatOn && w && h && (liveState === "heating" || liveState === "ready" || particles.length > 0)) {
-        var dpr = Math.min(2, window.devicePixelRatio || 1);
-        if (pCanvas.width !== Math.round(w * dpr) || pCanvas.height !== Math.round(h * dpr)) {
-          pCanvas.width = Math.round(w * dpr);
-          pCanvas.height = Math.round(h * dpr);
-        }
-        pCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        pCtx.clearRect(0, 0, w, h);
-
-        if ((liveState === "heating" || liveState === "ready") && particles.length < 26 && Math.random() < 0.48) {
-          particles.push({
-            x: w * (0.45 + Math.random() * 0.52),
-            y: h * (0.24 + Math.random() * 0.46),
-            vy: 15 + Math.random() * 22,
-            r: 1 + Math.random() * 1.6,
-            a: 0.45 + Math.random() * 0.35
-          });
-        }
-        for (var i = particles.length - 1; i >= 0; i--) {
-          var pt = particles[i];
-          pt.y -= pt.vy * 0.016;
-          pt.a *= 0.972;
-          if (pt.a < 0.02 || pt.y < 8) { particles.splice(i, 1); continue; }
-          pCtx.fillStyle = "rgba(" + liveCol[0] + "," + liveCol[1] + "," + liveCol[2] + "," + pt.a.toFixed(3) + ")";
-          pCtx.beginPath();
-          pCtx.arc(pt.x, pt.y, pt.r, 0, Math.PI * 2);
-          pCtx.fill();
-        }
-      }
-    }
-    requestAnimationFrame(tickParticles);
+  // Volumetric Thermal Particles Loop (on-demand only: zero idle rAF!)
+  var partRaf = 0;
+  function ensureParticles() {
+    if (partRaf || reduced || !pCanvas || !pCtx) return;
+    if (liveState !== "heating" && liveState !== "ready") return;
+    partRaf = requestAnimationFrame(tickParticles);
   }
-  requestAnimationFrame(tickParticles);
+  function tickParticles() {
+    partRaf = 0;
+    var heatOn = $("s-heat") && $("s-heat").classList.contains("on");
+    var w = lens ? lens.clientWidth : 0, h = lens ? lens.clientHeight : 0;
+    if (!heatOn || !w || !h || (liveState !== "heating" && liveState !== "ready" && particles.length === 0)) {
+      if (pCtx && pCanvas.width) pCtx.clearRect(0, 0, pCanvas.width, pCanvas.height);
+      return;
+    }
+    var dpr = Math.min(2, window.devicePixelRatio || 1);
+    if (pCanvas.width !== Math.round(w * dpr) || pCanvas.height !== Math.round(h * dpr)) {
+      pCanvas.width = Math.round(w * dpr);
+      pCanvas.height = Math.round(h * dpr);
+    }
+    pCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    pCtx.clearRect(0, 0, w, h);
 
-  // 3. Connected Machined Preset Rail with Elastic Bounce-Gliding Pill
+    if ((liveState === "heating" || liveState === "ready") && particles.length < 22 && Math.random() < 0.42) {
+      particles.push({
+        x: w * (0.45 + Math.random() * 0.52),
+        y: h * (0.24 + Math.random() * 0.46),
+        vy: 15 + Math.random() * 20,
+        r: 1 + Math.random() * 1.5,
+        a: 0.45 + Math.random() * 0.34
+      });
+    }
+    for (var i = particles.length - 1; i >= 0; i--) {
+      var pt = particles[i];
+      pt.y -= pt.vy * 0.016;
+      pt.a *= 0.97;
+      if (pt.a < 0.02 || pt.y < 8) { particles.splice(i, 1); continue; }
+      pCtx.fillStyle = "rgba(" + liveCol[0] + "," + liveCol[1] + "," + liveCol[2] + "," + pt.a.toFixed(3) + ")";
+      pCtx.beginPath();
+      pCtx.arc(pt.x, pt.y, pt.r, 0, Math.PI * 2);
+      pCtx.fill();
+    }
+    if (liveState === "heating" || liveState === "ready" || particles.length > 0) {
+      partRaf = requestAnimationFrame(tickParticles);
+    }
+  }
+  var _origSyncTel = syncTelemetry;
+  syncTelemetry = function(){ _origSyncTel(); ensureParticles(); };
+
+  // 3. Connected Machined Preset Rail with Elastic Bounce-Gliding Pill (appended LAST so :nth-child(1..5) stays intact!)
   var presets = $("presets");
   var prePill = null;
   function syncPresetPill() {
@@ -1090,7 +1118,7 @@ Nothing was changed — your Carta keeps the firmware it had.`+l,o("fwAgain").hi
       prePill = document.createElement("div");
       prePill.className = "v27-pre-pill";
       prePill.setAttribute("aria-hidden", "true");
-      presets.insertBefore(prePill, presets.firstChild);
+      presets.appendChild(prePill);
     }
     var dial = $("dial");
     var active = presets.querySelector(".pre:not(.up):not(.pm).on");
@@ -1157,17 +1185,20 @@ Nothing was changed — your Carta keeps the firmware it had.`+l,o("fwAgain").hi
     });
   }
 
-  // 5. 60fps Volumetric 5-LED Ceramic Ring with Smooth Per-Frame RGB Lerp + Specular Metallic Bevel
+  // 5. Ultra-lightweight 5-LED Ceramic Ring (createConicGradient, event-driven state, ZERO getComputedStyle/DOM writes in rAF!)
   var trip = $("trip");
   var sLed = $("s-led");
   if (trip && sLed) {
     var rc = document.createElement("canvas");
     rc.className = "v27-ring-canvas";
-    rc.width = 496; rc.height = 496;
+    rc.width = 320; rc.height = 320;
     trip.appendChild(rc);
     trip.classList.add("v27-has-ring");
     var rctx = rc.getContext("2d");
+
     var curCols = [[255,130,58],[255,130,58],[255,130,58],[255,130,58],[255,130,58]];
+    var tgtCols = [[255,130,58],[255,130,58],[255,130,58],[255,130,58],[255,130,58]];
+    var ringPat = "flow", ringRaf = 0, lastDraw = 0;
 
     function parseCol(str) {
       if (!str) return [255, 130, 58];
@@ -1182,101 +1213,130 @@ Nothing was changed — your Carta keeps the firmware it had.`+l,o("fwAgain").hi
       return [255, 130, 58];
     }
 
-    function readTargetRing() {
-      var cs = getComputedStyle(trip);
-      var cols = [];
+    function syncRingTarget() {
+      var any = false;
       for (var i = 0; i < 5; i++) {
-        var v = trip.style.getPropertyValue("--c" + i) || cs.getPropertyValue("--c" + i);
-        cols.push(parseCol(v));
+        var v = trip.style.getPropertyValue("--c" + i);
+        if (v) { tgtCols[i] = parseCol(v); any = true; }
+      }
+      if (!any) {
+        var cs = getComputedStyle(trip);
+        for (var j = 0; j < 5; j++) tgtCols[j] = parseCol(cs.getPropertyValue("--c" + j));
       }
       var patEl = document.querySelector("#pats .on");
       var patTxt = patEl ? patEl.textContent.trim().toLowerCase() : "flow";
-      var pat = /static|solid/.test(patTxt) ? "static"
+      ringPat = /static|solid/.test(patTxt) ? "static"
         : /breath/.test(patTxt) ? "breathe"
         : /pulse|strobe|flash/.test(patTxt) ? "pulse"
         : /disco|spark|party|twinkl/.test(patTxt) ? "sparkle"
         : "flow";
-      return { cols: cols, pat: pat };
-    }
-
-    function drawRing(now) {
-      if (sLed.classList.contains("on")) {
-        var st = readTargetRing();
-        var tgt = st.cols, pat = st.pat;
-        var lerp = reduced ? 1 : 0.11;
-        for (var k = 0; k < 5; k++) {
-          for (var ch = 0; ch < 3; ch++) curCols[k][ch] += (tgt[k][ch] - curCols[k][ch]) * lerp;
-        }
-        if (amb) {
-          amb.style.setProperty("--v27-aura", "rgba(" + Math.round(curCols[0][0]) + "," + Math.round(curCols[0][1]) + "," + Math.round(curCols[0][2]) + ",.28)");
-          amb.style.setProperty("--v27-aura-op", ".84");
-          amb.style.setProperty("--v27-aura-sc", "1.05");
-        }
-
-        var t = reduced ? 0 : now / 1000;
-        var w = rc.width, h = rc.height, cx = w / 2, cy = h / 2;
-        rctx.clearRect(0, 0, w, h);
-
-        var rot = pat === "flow" ? t * 0.92 : pat === "sparkle" ? t * 1.42 : pat === "static" ? 0 : t * 0.25;
-        var breathe = pat === "breathe" ? 0.52 + 0.48 * (0.5 + 0.5 * Math.sin(t * 2.2))
-          : pat === "pulse" ? 0.36 + 0.64 * Math.pow(0.5 + 0.5 * Math.sin(t * 4.3), 3) : 1;
-
-        for (var i = 0; i < 5; i++) {
-          var ang = rot + (i / 5) * Math.PI * 2;
-          var c = curCols[i];
-          var spark = pat === "sparkle" ? (0.45 + 0.55 * Math.pow(0.5 + 0.5 * Math.sin(t * 5.6 + i * 2.1), 3)) : 1;
-          var a = 0.56 * breathe * spark;
-          var gx = cx + Math.cos(ang) * 116, gy = cy + Math.sin(ang) * 116;
-          var gr = rctx.createRadialGradient(gx, gy, 10, gx, gy, 142);
-          gr.addColorStop(0, "rgba(" + Math.round(c[0]) + "," + Math.round(c[1]) + "," + Math.round(c[2]) + "," + a.toFixed(3) + ")");
-          gr.addColorStop(1, "rgba(" + Math.round(c[0]) + "," + Math.round(c[1]) + "," + Math.round(c[2]) + ",0)");
-          rctx.fillStyle = gr;
-          rctx.beginPath();
-          rctx.arc(gx, gy, 142, 0, Math.PI * 2);
-          rctx.fill();
-        }
-
-        rctx.save();
-        rctx.translate(cx, cy);
-        rctx.rotate(rot);
-        var segs = 116, radius = 126;
-        for (var s = 0; s < segs; s++) {
-          var frac = s / segs, fi = frac * 5, i0 = Math.floor(fi) % 5, i1 = (i0 + 1) % 5, mix = fi - Math.floor(fi);
-          var c0 = curCols[i0], c1 = curCols[i1];
-          var r = Math.round(c0[0] + (c1[0] - c0[0]) * mix);
-          var g = Math.round(c0[1] + (c1[1] - c0[1]) * mix);
-          var b = Math.round(c0[2] + (c1[2] - c0[2]) * mix);
-          var a0 = frac * Math.PI * 2, a1 = a0 + (Math.PI * 2) / segs + 0.02;
-          rctx.beginPath();
-          rctx.arc(0, 0, radius, a0, a1);
-          rctx.strokeStyle = "rgba(" + r + "," + g + "," + b + "," + (0.96 * breathe).toFixed(3) + ")";
-          rctx.lineWidth = 24;
-          rctx.stroke();
-        }
-        rctx.restore();
-
-        var core = rctx.createRadialGradient(cx - 26, cy - 30, 12, cx, cy, 112);
-        core.addColorStop(0, "#232833");
-        core.addColorStop(0.6, "#0f1218");
-        core.addColorStop(1, "#07080b");
-        rctx.fillStyle = core;
-        rctx.beginPath();
-        rctx.arc(cx, cy, 107, 0, Math.PI * 2);
-        rctx.fill();
-
-        var rim = rctx.createLinearGradient(cx - 107, cy - 107, cx + 107, cy + 107);
-        rim.addColorStop(0, "rgba(255,255,255,.28)");
-        rim.addColorStop(0.5, "rgba(255,255,255,.03)");
-        rim.addColorStop(1, "rgba(255,255,255,.16)");
-        rctx.strokeStyle = rim;
-        rctx.lineWidth = 2.2;
-        rctx.beginPath();
-        rctx.arc(cx, cy, 107, 0, Math.PI * 2);
-        rctx.stroke();
+      if (amb && sLed.classList.contains("on")) {
+        amb.style.setProperty("--v27-aura", "rgba(" + tgtCols[0][0] + "," + tgtCols[0][1] + "," + tgtCols[0][2] + ",.26)");
+        amb.style.setProperty("--v27-aura-op", ".82");
+        amb.style.setProperty("--v27-aura-sc", "1.04");
       }
-      requestAnimationFrame(drawRing);
+      startRingLoop();
     }
-    requestAnimationFrame(drawRing);
+
+    function paintRing(now) {
+      ringRaf = 0;
+      if (!sLed.classList.contains("on") || document.hidden) return;
+      if (now - lastDraw < 32) {
+        ringRaf = requestAnimationFrame(paintRing);
+        return;
+      }
+      lastDraw = now;
+
+      var lerp = reduced ? 1 : 0.16;
+      var settling = false;
+      for (var k = 0; k < 5; k++) {
+        for (var ch = 0; ch < 3; ch++) {
+          var d = tgtCols[k][ch] - curCols[k][ch];
+          if (Math.abs(d) > 0.6) { curCols[k][ch] += d * lerp; settling = true; }
+          else curCols[k][ch] = tgtCols[k][ch];
+        }
+      }
+
+      var t = reduced ? 0 : now / 1000;
+      var w = rc.width, h = rc.height, cx = w / 2, cy = h / 2;
+      rctx.clearRect(0, 0, w, h);
+
+      var rot = ringPat === "flow" ? t * 0.9 : ringPat === "sparkle" ? t * 1.4 : ringPat === "static" ? 0 : t * 0.25;
+      var breathe = ringPat === "breathe" ? 0.54 + 0.46 * (0.5 + 0.5 * Math.sin(t * 2.2))
+        : ringPat === "pulse" ? 0.38 + 0.62 * Math.pow(0.5 + 0.5 * Math.sin(t * 4.2), 3) : 1;
+
+      // Soft ambient halo (5 lightweight radial blooms)
+      for (var i = 0; i < 5; i++) {
+        var ang = rot + (i / 5) * Math.PI * 2;
+        var c = curCols[i];
+        var spark = ringPat === "sparkle" ? (0.45 + 0.55 * Math.pow(0.5 + 0.5 * Math.sin(t * 5.4 + i * 2.1), 3)) : 1;
+        var a = 0.52 * breathe * spark;
+        var gx = cx + Math.cos(ang) * 76, gy = cy + Math.sin(ang) * 76;
+        var gr = rctx.createRadialGradient(gx, gy, 6, gx, gy, 92);
+        gr.addColorStop(0, "rgba(" + Math.round(c[0]) + "," + Math.round(c[1]) + "," + Math.round(c[2]) + "," + a.toFixed(2) + ")");
+        gr.addColorStop(1, "rgba(" + Math.round(c[0]) + "," + Math.round(c[1]) + "," + Math.round(c[2]) + ",0)");
+        rctx.fillStyle = gr;
+        rctx.beginPath();
+        rctx.arc(gx, gy, 92, 0, Math.PI * 2);
+        rctx.fill();
+      }
+
+      // Single-stroke conic gradient luminous ring (50x faster than 116 arcs!)
+      rctx.save();
+      rctx.translate(cx, cy);
+      rctx.rotate(rot);
+      var cg = rctx.createConicGradient(0, 0, 0);
+      for (var s = 0; s < 5; s++) {
+        var cc = curCols[s];
+        cg.addColorStop(s / 5, "rgba(" + Math.round(cc[0]) + "," + Math.round(cc[1]) + "," + Math.round(cc[2]) + "," + (0.96 * breathe).toFixed(2) + ")");
+      }
+      cg.addColorStop(1, "rgba(" + Math.round(curCols[0][0]) + "," + Math.round(curCols[0][1]) + "," + Math.round(curCols[0][2]) + "," + (0.96 * breathe).toFixed(2) + ")");
+      rctx.beginPath();
+      rctx.arc(0, 0, 82, 0, Math.PI * 2);
+      rctx.strokeStyle = cg;
+      rctx.lineWidth = 16;
+      rctx.stroke();
+      rctx.restore();
+
+      // Brushed-obsidian ceramic core + specular bevel
+      var core = rctx.createRadialGradient(cx - 16, cy - 18, 8, cx, cy, 72);
+      core.addColorStop(0, "#232833");
+      core.addColorStop(0.6, "#0f1218");
+      core.addColorStop(1, "#07080b");
+      rctx.fillStyle = core;
+      rctx.beginPath();
+      rctx.arc(cx, cy, 70, 0, Math.PI * 2);
+      rctx.fill();
+
+      var rim = rctx.createLinearGradient(cx - 70, cy - 70, cx + 70, cy + 70);
+      rim.addColorStop(0, "rgba(255,255,255,.28)");
+      rim.addColorStop(0.5, "rgba(255,255,255,.03)");
+      rim.addColorStop(1, "rgba(255,255,255,.16)");
+      rctx.strokeStyle = rim;
+      rctx.lineWidth = 1.6;
+      rctx.beginPath();
+      rctx.arc(cx, cy, 70, 0, Math.PI * 2);
+      rctx.stroke();
+
+      if (!reduced && (ringPat !== "static" || settling)) {
+        ringRaf = requestAnimationFrame(paintRing);
+      }
+    }
+
+    function startRingLoop() {
+      if (!sLed.classList.contains("on")) return;
+      if (!ringRaf) ringRaf = requestAnimationFrame(paintRing);
+    }
+
+    new MutationObserver(syncRingTarget).observe(trip, { attributes: true, attributeFilter: ["style"] });
+    var patsEl = $("pats");
+    if (patsEl) new MutationObserver(syncRingTarget).observe(patsEl, { subtree: true, childList: true, attributes: true, attributeFilter: ["class"] });
+    new MutationObserver(function(){
+      if (sLed.classList.contains("on")) syncRingTarget();
+      else if (ringRaf) { cancelAnimationFrame(ringRaf); ringRaf = 0; }
+    }).observe(sLed, { attributes: true, attributeFilter: ["class"] });
+    document.addEventListener("visibilitychange", function(){ if (!document.hidden) startRingLoop(); });
+    syncRingTarget();
   }
 
   // 6. Log Tab: Staggered Bar Rise + Self-Drawing Thermal Sparklines on Recent Sessions
@@ -1310,14 +1370,17 @@ Nothing was changed — your Carta keeps the firmware it had.`+l,o("fwAgain").hi
     decorateSparks();
   }
   if (sHist && !reduced) {
+    var wasHistOn = sHist.classList.contains("on");
     new MutationObserver(function(){
-      if (sHist.classList.contains("on")) {
+      var isOn = sHist.classList.contains("on");
+      if (isOn && !wasHistOn) {
         decorateSparks();
         sHist.classList.add("v28-enter");
         requestAnimationFrame(function(){
           requestAnimationFrame(function(){ sHist.classList.remove("v28-enter"); });
         });
       }
+      wasHistOn = isOn;
     }).observe(sHist, { attributes: true, attributeFilter: ["class"] });
   }
 })();
