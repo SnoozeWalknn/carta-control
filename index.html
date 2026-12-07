@@ -1,5 +1,8 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <meta name="carta-page" content="cleaned">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <meta name="mobile-web-app-capable" content="yes">
@@ -27,187 +30,409 @@ body:has(#dial.unset) #presets .pre.on{background:rgba(255,255,255,.04);border-c
 body:has(#dial.unset) #presets .pre.on b{color:var(--mut)}
 @media (prefers-reduced-motion:reduce){.screen,.ind,.roll,.dg,.sheet,.sheet>div,.toast,.amb,.pre,.chip,.tab,.bars div{transition-duration:.01ms!important;animation-duration:.01ms!important}}
 
-/* polish:v28 — Obsidian Instrument v2 (Phone + PC) */
+/* polish:v29 — Full Obsidian Instrument v2 Video Mockup Redesign (Phone + PC) */
 :root{
-  --stage:#08090b;--bg:#08090b;--glass:#111317;--glass2:#171a20;
-  --bd:rgba(255,255,255,.08);--hi:rgba(255,255,255,.12);
-  --fg:#f4f2ec;--mut:#9399a6;--acc:#ff823a;--acc2:#ffb85c;
-  --v28-ease:cubic-bezier(.22,1,.36,1);
-  --v28-bounce:cubic-bezier(.34,1.38,.64,1);
+  --stage:#050608;--bg:#08090c;--glass:#111318;--glass2:#181b22;
+  --bd:rgba(255,255,255,.08);--hi:rgba(255,255,255,.14);
+  --fg:#f5f3ed;--mut:#949ba8;--acc:#ff823a;--acc2:#ffb85c;--ready:#34d399;
+  --disp:'Space Grotesk','Geist',system-ui,-apple-system,sans-serif;
+  --body:'Inter','Geist',system-ui,-apple-system,sans-serif;
+  --v29-ease:cubic-bezier(.22,1,.36,1);
+  --v29-bounce:cubic-bezier(.34,1.42,.64,1);
 }
-html,body{background:var(--bg)!important;color:var(--fg)!important}
+html,body{background:var(--bg)!important;color:var(--fg)!important;font-family:var(--body)!important}
 #phone{background:var(--bg)!important}
 #amb{
-  background:radial-gradient(64% 58% at 50% 8%,var(--v27-aura,rgba(93,169,233,.20)),transparent 72%)!important;
-  opacity:var(--v27-aura-op,.70)!important;
+  background:radial-gradient(66% 58% at 50% 6%,var(--v27-aura,rgba(78,168,222,.22)),transparent 72%)!important;
+  opacity:var(--v27-aura-op,.72)!important;
   transform:translate3d(0,0,0) scale(var(--v27-aura-sc,1))!important;
-  transition:opacity 420ms var(--v28-ease),transform 420ms var(--v28-ease)!important;
+  transition:opacity 400ms var(--v29-ease),transform 400ms var(--v29-ease)!important;
   will-change:transform,opacity;
 }
-/* Floating Live Session Pill (Dynamic Island-style telemetry across all tabs) */
+
+/* Floating Live Session Telemetry Pill (Dynamic Island-style across every tab) */
 .v28-island{
   position:fixed;left:50%;top:max(10px,env(safe-area-inset-top));
   transform:translate3d(-50%,-10px,0) scale(.86);
   z-index:95;display:inline-flex;align-items:center;gap:9px;
-  padding:7px 14px;border-radius:999px;
-  background:rgba(8,9,12,.92);
-  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
-  border:1px solid rgba(255,255,255,.14);
-  box-shadow:0 12px 30px rgba(0,0,0,.55);
+  padding:7px 15px;border-radius:999px;
+  background:rgba(6,7,10,.94);
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  border:1px solid rgba(255,255,255,.15);
+  box-shadow:0 12px 32px rgba(0,0,0,.62);
   color:var(--fg);font-family:var(--disp);font-size:13px;font-weight:600;
   font-variant-numeric:tabular-nums;letter-spacing:-.01em;
   opacity:0;pointer-events:none;cursor:pointer;
-  transition:opacity 240ms var(--v28-ease),transform 340ms var(--v28-bounce),border-color 240ms ease;
+  transition:opacity 240ms var(--v29-ease),transform 340ms var(--v29-bounce),border-color 240ms ease;
 }
 body:has(#pcwin) .v28-island{top:34px}
-.v28-island.on{
-  opacity:1;pointer-events:auto;
-  transform:translate3d(-50%,0,0) scale(1);
-}
+.v28-island.on{opacity:1;pointer-events:auto;transform:translate3d(-50%,0,0) scale(1)}
 .v28-island:active{transform:translate3d(-50%,0,0) scale(.96)}
 .v28-island i{
   width:8px;height:8px;border-radius:50%;flex:none;
-  background:#34d399;box-shadow:0 0 10px rgba(52,211,153,.85);
+  background:#34d399;box-shadow:0 0 10px rgba(52,211,153,.88);
   transition:background 220ms ease,box-shadow 220ms ease;
 }
-.v28-island.heat i{background:#ff823a;box-shadow:0 0 12px rgba(255,130,58,.9)}
-.v28-island.heat{border-color:rgba(255,130,58,.38)}
-.v28-island.ready{border-color:rgba(52,211,153,.42)}
+.v28-island.heat i{background:#ff823a;box-shadow:0 0 12px rgba(255,130,58,.92)}
+.v28-island.heat{border-color:rgba(255,130,58,.42)}
+.v28-island.ready{border-color:rgba(52,211,153,.46)}
 
-/* Obsidian ceramic instrument surfaces */
-#s-heat #dial.hg-hero.c-graph,
-#s-led .lt-card,
-#s-hist .lg-hero,
-#s-hist .card,
-#s-set .set-hero,
-#s-set .set-card,
-#s-set .set-adv,
-#s-presets .card,
-#s-presets .glass{
-  background:var(--glass)!important;
-  border:1px solid var(--bd)!important;
-  box-shadow:0 1px 0 rgba(255,255,255,.03) inset!important;
+/* ============================================================
+   v2 HEADER — Single crisp inline row (Title left, status right)
+   ============================================================ */
+.screen{padding-top:max(26px,calc(env(safe-area-inset-top) + 14px))!important;padding-bottom:96px!important}
+body:has(#pcwin) .screen{padding-top:38px!important}
+#s-heat .head,#s-led .head{
+  display:flex!important;align-items:center!important;justify-content:space-between!important;
+  gap:10px!important;margin-bottom:10px!important;
 }
-/* Unified architectural headings across all 5 tabs */
+#s-heat .head>div,#s-led .head>div{
+  display:flex!important;align-items:baseline!important;justify-content:space-between!important;
+  flex:1!important;min-width:0!important;gap:10px!important;
+}
 .screen .head h1,#s-heat .head h1{
-  font-family:var(--disp);font-weight:600;font-size:32px;
-  letter-spacing:-.035em;line-height:1.04;color:var(--fg);
+  margin:0!important;font-family:var(--disp)!important;font-weight:600!important;
+  font-size:30px!important;letter-spacing:-.035em!important;line-height:1!important;color:var(--fg)!important;
 }
-.screen .sub,.status{color:var(--mut)}
-.status{
-  background:rgba(255,255,255,.04)!important;
+#s-heat .status,#s-led .status{
+  margin:0!important;padding:0!important;background:transparent!important;
+  border:0!important;box-shadow:none!important;border-radius:0!important;
+  font-size:13px!important;color:var(--mut)!important;font-variant-numeric:tabular-nums;
+  display:inline-flex!important;align-items:center!important;gap:7px!important;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:58%;
+}
+#s-heat .status .sdot,#s-led .status .sdot{
+  width:7px!important;height:7px!important;flex:none;
+}
+/* Tuck reload button cleanly out of the header row; keep accessible if needed */
+#s-heat .head .rld-btn,#s-heat #reloadBtn{
+  width:30px!important;height:30px!important;flex:none;
+  background:rgba(255,255,255,.05)!important;border:1px solid var(--bd)!important;
+}
+#heatDemo,#ledDemo{display:none!important}
+
+/* ============================================================
+   v2 CHAMBER SCREEN (#s-heat) — Exact video mockup layout
+   ============================================================ */
+#s-heat{gap:12px!important}
+#s-heat #dial.hg-hero.c-graph{
+  background:rgba(17,19,24,.90)!important;
   border:1px solid var(--bd)!important;
+  border-radius:24px!important;
+  padding:16px 18px 14px!important;
+  box-shadow:0 1px 0 rgba(255,255,255,.035) inset!important;
 }
-/* Kinetic rolling drum odometer on Chamber readout */
+/* Top readout row: 52px rolling odometer left, live state + rate right */
+#s-heat .c-ghead{
+  display:flex!important;align-items:flex-end!important;justify-content:space-between!important;
+  gap:12px!important;margin-bottom:10px!important;
+}
 #s-heat .c-num{
-  display:inline-flex;align-items:baseline;gap:3px;
-  font-size:44px;font-weight:600;letter-spacing:-.04em;line-height:1;
+  display:inline-flex!important;align-items:baseline!important;gap:3px!important;
+  font-size:52px!important;font-weight:600!important;letter-spacing:-.045em!important;line-height:1!important;
 }
 #s-heat #hgNow.v27-sr{
   position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;
 }
 .v27-odo{
   display:inline-flex;align-items:baseline;font-family:var(--disp);
-  font-size:44px;font-weight:600;letter-spacing:-.04em;line-height:1;
+  font-size:52px;font-weight:600;letter-spacing:-.045em;line-height:1;
   font-variant-numeric:tabular-nums;color:var(--fg);
 }
 .v27-odo-slot{
-  display:inline-block;height:1.04em;width:.62em;overflow:hidden;
+  display:inline-block;height:1.03em;width:.61em;overflow:hidden;
   text-align:center;position:relative;
-  mask-image:linear-gradient(to bottom,transparent 0%,#000 14%,#000 86%,transparent 100%);
-  -webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 14%,#000 86%,transparent 100%);
+  mask-image:linear-gradient(to bottom,transparent 0%,#000 15%,#000 85%,transparent 100%);
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 15%,#000 85%,transparent 100%);
 }
 .v27-odo-reel{
   display:flex;flex-direction:column;transform:translate3d(0,0,0);
-  transition:transform 280ms var(--v28-ease);will-change:transform;
+  transition:transform 280ms var(--v29-ease);will-change:transform;
 }
-.v27-odo-reel span{display:block;height:1.04em;line-height:1.04em}
-.v27-odo-deg{font-size:.78em;margin-left:1px;color:var(--fg);opacity:.9}
-#s-heat #hgUnit{font-size:15px;font-weight:500;color:var(--mut);margin-left:2px}
-/* Interactive drag-to-set thermal graph + Volumetric particles + Dual Ready shockwave */
+.v27-odo-reel span{display:block;height:1.03em;line-height:1.03em}
+.v27-odo-deg{font-size:.66em;margin-left:1px;color:var(--fg);opacity:.88}
+#s-heat #hgUnit{font-size:17px!important;font-weight:500!important;color:var(--mut)!important;margin-left:2px!important}
+#s-heat .c-meta{
+  flex:none!important;text-align:right!important;
+}
+#s-heat .c-meta b{
+  display:block;font-family:var(--disp)!important;font-size:15px!important;font-weight:600!important;
+  color:var(--v29-state-col,var(--fg))!important;margin-bottom:2px!important;
+  transition:color 220ms ease;
+}
+#s-heat .c-meta span{
+  display:block;font-size:13px!important;color:var(--mut)!important;font-variant-numeric:tabular-nums;
+}
+#s-heat .c-meta em{font-style:normal}
+
+/* Interactive volumetric thermal plot + 3-column axis */
 #s-heat #dial.hg-hero .hg-lens{
   position:relative!important;pointer-events:auto!important;
   cursor:ns-resize;touch-action:none;border-radius:14px;overflow:hidden;
 }
+#s-heat #dial.hg-hero .hg-svg{
+  display:block!important;width:100%!important;height:auto!important;max-height:178px!important;
+}
 .v28-particles{
-  position:absolute;inset:0;width:100%;height:100%;
-  pointer-events:none;z-index:2;
+  position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;
 }
 .v27-ready-ripple,.v28-ready-ripple2{
   position:absolute;inset:0;border-radius:14px;pointer-events:none;z-index:3;
-  border:2px solid #34d399;opacity:0;transform:scale(.96);
+  border:2px solid #34d399;opacity:0;transform:scale(.95);
 }
-.v27-ready-ripple.pulse{animation:v27ReadyWave 920ms var(--v28-ease) forwards}
-.v28-ready-ripple2.pulse{animation:v27ReadyWave 1240ms 150ms var(--v28-ease) forwards}
+.v27-ready-ripple.pulse{animation:v27ReadyWave 920ms var(--v29-ease) forwards}
+.v28-ready-ripple2.pulse{animation:v27ReadyWave 1240ms 150ms var(--v29-ease) forwards}
 @keyframes v27ReadyWave{
-  0%{opacity:.88;transform:scale(.96)}
+  0%{opacity:.9;transform:scale(.96)}
   100%{opacity:0;transform:scale(1.05)}
 }
-/* Tactile stepper micro-physics */
+#s-heat .c-xaxis{
+  display:flex!important;align-items:center!important;justify-content:space-between!important;
+  font-size:12.5px!important;color:var(--mut)!important;font-variant-numeric:tabular-nums;
+  margin-top:4px!important;
+}
+.v29-axis-mid{color:var(--mut);font-size:12.5px;font-variant-numeric:tabular-nums}
+
+/* Clean flat hairline control rows + single-ring machined circular steppers */
+#s-heat #dial.hg-hero .list{
+  margin-top:12px!important;border:0!important;border-top:1px solid var(--bd)!important;
+  border-radius:0!important;background:transparent!important;box-shadow:none!important;
+}
+#s-heat #dial.hg-hero .lrow{
+  min-height:46px!important;padding:6px 0!important;
+  border-bottom:1px solid var(--bd)!important;
+}
+#s-heat #dial.hg-hero .lrow:last-child{border-bottom:0!important;padding-bottom:0!important}
+#s-heat #dial.hg-hero .lrow .lbl{font-size:15px!important;font-weight:500!important;color:var(--fg)!important}
+#s-heat #dial.hg-hero .lrow .val{gap:6px!important}
+#s-heat #dial.hg-hero .lrow .val b{
+  flex:none!important;width:70px!important;display:flex!important;
+  align-items:center!important;justify-content:center!important;gap:2px!important;
+  font-family:var(--disp)!important;font-size:17px!important;font-weight:600!important;
+  font-variant-numeric:tabular-nums!important;
+}
+#s-heat #dial.hg-hero .lrow .val b>u{flex:none!important;width:auto!important;font-size:13px!important;color:var(--mut)!important}
+#s-heat #dial.hg-hero .lrow .val .len{
+  width:42px!important;min-width:42px!important;height:34px!important;line-height:34px!important;
+  text-align:right!important;padding-right:2px!important;font-family:var(--disp)!important;
+  font-size:17px!important;font-weight:600!important;
+}
 #s-heat .lrow .mini,.stepbtn{
-  background:var(--glass2)!important;border:1px solid rgba(255,255,255,.14)!important;
-  transition:transform 140ms var(--v28-ease),background 140ms ease,border-color 140ms ease!important;
+  width:36px!important;height:36px!important;min-width:36px!important;min-height:36px!important;
+  border-radius:50%!important;background:var(--glass2)!important;
+  border:1px solid var(--hi)!important;color:var(--fg)!important;
+  font-family:var(--disp)!important;font-size:18px!important;
+  transition:transform 140ms var(--v29-ease),background 140ms ease,border-color 140ms ease!important;
 }
 #s-heat .lrow .mini::before{display:none!important}
-#s-heat .lrow .mini:hover,.stepbtn:hover{background:#21252e!important;border-color:rgba(255,255,255,.26)!important}
+#s-heat .lrow .mini:hover,.stepbtn:hover{background:#232833!important;border-color:rgba(255,255,255,.28)!important}
 #s-heat .lrow .mini:active,.stepbtn:active{transform:scale(.88)!important}
-/* Connected machined preset rail with elastic liquid-spring pill */
+
+/* Strip micro-clutter between Chamber card and Preset rail */
+#s-heat .cap,#s-heat .pre-h,#s-heat #pSaveRow{display:none!important}
+
+/* Machined 5-Preset Rail with Elastic Bounce-Gliding Pill */
 #s-heat #presets.presets.seg{
   position:relative;display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));
-  gap:2px!important;padding:4px!important;border-radius:16px;
-  background:var(--glass);border:1px solid var(--bd);
+  gap:2px!important;padding:4px!important;border-radius:16px!important;
+  background:var(--glass)!important;border:1px solid var(--bd)!important;
 }
 #s-heat #presets.presets.seg .pre.up,#s-heat #presets.presets.seg .pre.pm{
   grid-column:1 / -1;margin-top:4px;
 }
 .v27-pre-pill{
   position:absolute;top:4px;left:4px;border-radius:12px;
-  background:var(--glass2);border:1px solid rgba(255,255,255,.18);
+  background:var(--glass2);border:1px solid var(--hi);
   pointer-events:none;z-index:0;opacity:0;
-  transition:transform 320ms var(--v28-bounce),width 260ms var(--v28-ease),height 260ms var(--v28-ease),opacity 180ms ease;
+  transition:transform 320ms var(--v29-bounce),width 260ms var(--v29-ease),height 260ms var(--v29-ease),opacity 180ms ease;
 }
 #s-heat #presets.presets.seg .pre:not(.up):not(.pm){
   position:relative;z-index:1;background:transparent!important;
-  border-color:transparent!important;border-radius:12px;padding:9px 2px 8px!important;
-  transition:color 160ms ease,transform 150ms var(--v28-ease)!important;
+  border-color:transparent!important;border-radius:12px!important;padding:9px 2px 8px!important;
+  gap:5px!important;transition:color 160ms ease,transform 150ms var(--v29-ease)!important;
 }
-#s-heat #presets.presets.seg .pre:not(.up):not(.pm):active{transform:scale(.95)}
+#s-heat #presets.presets.seg .pre:not(.up):not(.pm) b{
+  font-family:var(--disp)!important;font-size:13px!important;font-weight:600!important;
+}
+#s-heat #presets.presets.seg .pre:not(.up):not(.pm) span{font-size:11.5px!important}
+#s-heat #presets.presets.seg .pre:not(.up):not(.pm):active{transform:scale(.94)}
 #s-heat #presets.presets.seg .pre:not(.up):not(.pm).on i{transform:scale(1.28)}
-#s-heat #presets.presets.seg .pre i{transition:transform 240ms var(--v28-bounce)}
+#s-heat #presets.presets.seg .pre i{transition:transform 240ms var(--v29-bounce)}
 body:has(#dial.unset) .v27-pre-pill{opacity:0!important}
-/* Primary CTA crisp contrast & tactile press */
-#s-heat .cta,#s-heat #hconnect.prime,#s-heat #hconnect{
-  transition:transform 150ms var(--v28-ease),background 180ms ease,border-color 180ms ease!important;
+
+/* Clean v2 Primary Pill CTA (strip verbose hint clutter) */
+#s-heat #heatHint,#s-heat #hnow,#s-heat #hlive{display:none!important}
+#s-heat #htGo{gap:8px!important;margin-top:2px!important}
+#s-heat #hactions{gap:8px!important}
+#s-heat #hconnect,#s-heat #hset,#s-heat #startBtn{
+  height:52px!important;border-radius:999px!important;
+  font-family:var(--disp)!important;font-size:15px!important;font-weight:600!important;
+  letter-spacing:-.01em!important;
+  transition:transform 150ms var(--v29-ease),background 200ms ease,border-color 200ms ease!important;
 }
-#s-heat .cta:active,#s-heat #hconnect:active{transform:scale(.98)}
-/* Floating obsidian pill dock with elastic bounce indicator */
-#tabs.tabs{
-  background:rgba(17,19,23,.90)!important;
-  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
-  border:1px solid rgba(255,255,255,.14)!important;
-  box-shadow:0 12px 32px rgba(0,0,0,.48)!important;
+#s-heat #hconnect.prime,#s-heat #startBtn:not(:disabled),#s-heat #hset:not(:disabled){
+  background:var(--fg)!important;color:#08090c!important;border:0!important;
 }
-#tabs .ind{
-  background:var(--glass2)!important;border:1px solid rgba(255,255,255,.12);
-  transition:transform 300ms var(--v28-bounce)!important;
+#s-heat #startBtn:disabled,#s-heat #hset:disabled{
+  background:var(--glass)!important;color:var(--mut)!important;border:1px solid var(--bd)!important;opacity:1!important;
 }
-/* 60fps Volumetric 5-LED Ceramic Ring on Light tab */
+#s-heat #hconnect:active,#s-heat #startBtn:active,#s-heat #hset:active{transform:scale(.975)}
+#s-heat #hwatchRow{justify-content:center!important;margin-top:2px!important}
+#s-heat #cancel2{
+  background:rgba(240,82,82,.16)!important;color:#ffc2c2!important;
+  border:1px solid rgba(240,82,82,.45)!important;border-radius:999px!important;
+  font-family:var(--disp)!important;font-weight:600!important;
+}
+
+/* ============================================================
+   v2 LIGHT RING SCREEN (#s-led) — Ceramic Torus + 2-Col Mood Cards
+   ============================================================ */
+#s-led .lt-card{
+  background:rgba(17,19,24,.90)!important;border:1px solid var(--bd)!important;
+  border-radius:24px!important;box-shadow:0 1px 0 rgba(255,255,255,.035) inset!important;
+}
+#s-led #ltStage{padding:18px 18px 16px!important}
+#s-led #mlState{display:none!important}
 #trip.v27-has-ring .halo,#trip.v27-has-ring .orb{opacity:0!important;pointer-events:none!important}
 .v27-ring-canvas{
   position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);
-  width:244px;height:244px;display:block;pointer-events:none;z-index:2;
+  width:248px;height:248px;display:block;pointer-events:none;z-index:2;
 }
-/* Log tab smooth staggered bar rise */
+#s-led #mlCur{
+  flex-direction:column!important;align-items:center!important;text-align:center!important;
+  gap:10px!important;margin-top:4px!important;
+}
+#s-led #mlCurName{
+  font-family:var(--disp)!important;font-size:21px!important;font-weight:600!important;
+  letter-spacing:-.02em!important;color:var(--fg)!important;
+}
+#s-led #mlCurHex{
+  display:block!important;font-size:12.5px!important;color:var(--mut)!important;margin-top:2px!important;
+}
+#s-led #mlDots{
+  display:flex!important;justify-content:center!important;gap:10px!important;
+  height:auto!important;border-radius:0!important;overflow:visible!important;
+  background:none!important;border:0!important;box-shadow:none!important;padding:0!important;
+}
+#s-led #mlDots u{
+  flex:none!important;width:24px!important;height:24px!important;border-radius:50%!important;
+  border:2px solid rgba(255,255,255,.22)!important;
+  box-shadow:0 0 12px rgba(255,255,255,.15)!important;
+  transition:transform 220ms var(--v29-bounce)!important;
+}
+/* 2-column sleek dark obsidian Mood Cards (matching v2 video!) */
+#s-led #mlMoods.ml-moods,#s-led #mlFavs.ml-moods{
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:10px!important;overflow:visible!important;padding:0!important;margin:0!important;
+  scroll-snap-type:none!important;
+}
+#s-led .mlcard{
+  position:relative!important;width:auto!important;min-width:0!important;flex:none!important;
+  background:var(--glass)!important;border:1px solid var(--bd)!important;
+  border-radius:16px!important;padding:11px!important;overflow:hidden!important;
+  transition:border-color 200ms ease,transform 160ms var(--v29-ease),background 200ms ease!important;
+}
+#s-led .mlcard:active{transform:scale(.97)}
+#s-led .mlcard.on{border-color:rgba(255,255,255,.36)!important;background:var(--glass2)!important}
+#s-led .mlcard>button.look.mood{
+  display:grid!important;grid-template-columns:36px minmax(0,1fr)!important;
+  grid-template-rows:auto auto!important;column-gap:10px!important;row-gap:1px!important;
+  align-items:center!important;width:100%!important;height:auto!important;min-height:38px!important;
+  padding:0!important;background:none!important;border:0!important;box-shadow:none!important;
+  text-align:left!important;overflow:visible!important;
+}
+#s-led .mlcard .mlart{
+  position:static!important;inset:auto!important;grid-column:1!important;grid-row:1 / 3!important;
+  width:36px!important;height:36px!important;min-width:36px!important;min-height:36px!important;
+  border-radius:10px!important;display:block!important;margin:0!important;padding:0!important;
+  border:1px solid rgba(255,255,255,.16)!important;box-shadow:none!important;transform:none!important;
+}
+#s-led .mlcard .mlart::before,#s-led .mlcard .mlart::after,#s-led .mlcard>button::before,#s-led .mlcard>button::after{
+  display:none!important;content:none!important;
+}
+#s-led .mlcard>button.look.mood>span{grid-column:2!important;grid-row:1!important;position:static!important;margin:0!important;padding:0!important}
+#s-led .mlcard>button.look.mood>small{grid-column:2!important;grid-row:2!important;position:static!important;margin:0!important;padding:0!important}
+#s-led .mlcard .mlsw{display:none!important}
+#s-led .mlcard span{
+  display:block!important;font-family:var(--disp)!important;font-size:13.5px!important;
+  font-weight:600!important;color:var(--fg)!important;line-height:1.2!important;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+#s-led .mlcard small{
+  display:block!important;font-size:11.5px!important;color:var(--mut)!important;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px!important;
+}
+#s-led .mlcard .mlcard-act{
+  position:static!important;display:flex!important;align-items:center!important;
+  justify-content:space-between!important;gap:6px!important;
+  margin-top:9px!important;padding-top:8px!important;border-top:1px solid var(--bd)!important;
+}
+#s-led .mlcard .ml-apply{
+  position:static!important;height:26px!important;padding:0 11px!important;border-radius:999px!important;
+  background:rgba(255,255,255,.08)!important;color:var(--fg)!important;border:0!important;
+  font-family:var(--disp)!important;font-size:12px!important;font-weight:600!important;
+}
+#s-led .mlcard .ml-fav{
+  position:static!important;width:26px!important;height:26px!important;
+  background:transparent!important;border:0!important;
+}
+
+/* ============================================================
+   v2 LOG SCREEN (#s-hist) — KPI Strip + Staggered Bars + Sparklines
+   ============================================================ */
+#s-hist .lg-hero,#s-hist .card,#s-hist .glass.hist{
+  background:var(--glass)!important;border:1px solid var(--bd)!important;
+  border-radius:22px!important;box-shadow:0 1px 0 rgba(255,255,255,.035) inset!important;
+}
+#s-hist .lg-num b,#s-hist .lg-td b,#s-hist .lg-stats b{
+  font-family:var(--disp)!important;font-variant-numeric:tabular-nums!important;
+}
 #s-hist #bars>div,#s-hist #bars .bar{
-  transition:height 520ms var(--v28-ease),transform 520ms var(--v28-ease),opacity 340ms ease!important;
+  transition:height 540ms var(--v29-ease),transform 540ms var(--v29-ease),opacity 340ms ease!important;
 }
-#s-hist.v28-enter #bars>div{transform:scaleY(.05);transform-origin:bottom;opacity:.4}
-/* Wide desktop comfort when PC window is enlarged or fullscreened */
+#s-hist.v28-enter #bars>div{transform:scaleY(.05);transform-origin:bottom;opacity:.35}
+#s-hist .glass.hist{
+  border-radius:16px!important;padding:12px 14px!important;
+  display:flex!important;align-items:center!important;gap:12px!important;
+}
+.v29-spark{
+  margin-left:auto;width:72px;height:24px;flex:none;overflow:visible;
+}
+.v29-spark polyline{
+  fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;
+  stroke-dasharray:120;stroke-dashoffset:120;
+  transition:stroke-dashoffset 800ms var(--v29-ease);
+}
+#s-hist.on .v29-spark polyline{stroke-dashoffset:0}
+
+/* ============================================================
+   v2 SETTINGS & PRESETS — Unified Obsidian Instrument Theme
+   ============================================================ */
+#s-set .set-hero,#s-set .set-card,#s-set .set-adv,#s-presets .card,#s-presets .glass{
+  background:var(--glass)!important;border:1px solid var(--bd)!important;
+  box-shadow:0 1px 0 rgba(255,255,255,.035) inset!important;
+}
+
+/* ============================================================
+   v2 FLOATING OBSIDIAN PILL DOCK (#tabs)
+   ============================================================ */
+#tabs.tabs{
+  background:rgba(15,17,22,.92)!important;
+  backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);
+  border:1px solid var(--hi)!important;
+  box-shadow:0 14px 36px rgba(0,0,0,.58)!important;
+}
+#tabs .ind{
+  background:var(--glass2)!important;border:1px solid rgba(255,255,255,.12)!important;
+  transition:transform 300ms var(--v29-bounce)!important;
+}
+#tabs .tab{font-family:var(--body)!important}
+
 @media (min-width:760px){
-  #phone{max-width:560px!important;margin:0 auto!important}
+  #phone{max-width:520px!important;margin:0 auto!important}
 }
 @media (prefers-reduced-motion:reduce){
-  .v27-odo-reel,.v27-pre-pill,.v27-ready-ripple,.v28-ready-ripple2,.v28-island,#amb,#tabs .ind{
+  .v27-odo-reel,.v27-pre-pill,.v27-ready-ripple,.v28-ready-ripple2,.v28-island,#amb,#tabs .ind,.v29-spark polyline{
     transition-duration:.01ms!important;animation-duration:.01ms!important;
   }
 }
@@ -622,7 +847,21 @@ Nothing was changed — your Carta keeps the firmware it had.`+l,o("fwAgain").hi
   var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var $ = function(id){ return document.getElementById(id); };
 
-  // 1. Kinetic Rolling Drum Odometer mirroring #hgNow (keeps #hgNow intact for accessibility/tests)
+  // 0. v2 Header titles + 3-column axis target label
+  var ttl = $("ttl");
+  if (ttl && ttl.textContent.trim() === "Heat") ttl.textContent = "Chamber";
+  var ledH1 = document.querySelector("#s-led .head h1");
+  if (ledH1 && ledH1.textContent.trim() === "Light") ledH1.textContent = "Light ring";
+
+  var xaxis = document.querySelector("#s-heat .c-xaxis");
+  var axisMid = null;
+  if (xaxis && xaxis.children.length === 2) {
+    axisMid = document.createElement("span");
+    axisMid.className = "v29-axis-mid";
+    xaxis.insertBefore(axisMid, xaxis.children[1]);
+  }
+
+  // 1. Kinetic Rolling Drum Odometer mirroring #hgNow (keeps #hgNow intact for tests/a11y)
   var hgNow = $("hgNow");
   var odoEl = null, odoReels = [], lastVal = "";
   if (hgNow && hgNow.parentNode) {
@@ -670,7 +909,7 @@ Nothing was changed — your Carta keeps the firmware it had.`+l,o("fwAgain").hi
       }
       for (var k = 0; k < digits.length; k++) {
         var n = parseInt(digits[k], 10) || 0;
-        odoReels[k].style.transform = "translate3d(0,-" + (n * 1.04) + "em,0)";
+        odoReels[k].style.transform = "translate3d(0,-" + (n * 1.03) + "em,0)";
       }
     }
     renderOdo(hgNow.textContent);
@@ -678,7 +917,7 @@ Nothing was changed — your Carta keeps the firmware it had.`+l,o("fwAgain").hi
       .observe(hgNow, { childList: true, characterData: true, subtree: true });
   }
 
-  // 2. Floating Live Session Telemetry Pill (Dynamic Island-style) + Dual Shockwave + Blackbody Aura
+  // 2. Floating Live Session Pill (Dynamic Island) + Volumetric Particles + Dual Shockwave + Aura
   var amb = $("amb");
   var lens = document.querySelector("#s-heat #dial.hg-hero .hg-lens");
   var ripple1 = null, ripple2 = null, pCanvas = null, pCtx = null, particles = [];
@@ -710,6 +949,7 @@ Nothing was changed — your Carta keeps the firmware it had.`+l,o("fwAgain").hi
     if (heatTab) heatTab.click();
   });
 
+  var metaB = document.querySelector("#s-heat .c-meta b");
   var wasReady = false, liveState = "idle", liveCol = [255, 130, 58];
   function fireShockwave() {
     if (!ripple1 || !ripple2 || reduced) return;
@@ -739,14 +979,23 @@ Nothing was changed — your Carta keeps the firmware it had.`+l,o("fwAgain").hi
     var setMatch = ($("hTempVal") && $("hTempVal").textContent || "").match(/\d+/);
     var temp = numMatch ? parseInt(numMatch[0], 10) : (setMatch ? parseInt(setMatch[0], 10) : 70);
 
-    // Update Floating Live Session Pill when session is active and not already full-screen in #s-sess
+    // Sync right-aligned Chamber state label + 3-column axis target
+    if (metaB) {
+      metaB.textContent = isReady ? "Ready" : isHeat ? "Heating" : numMatch ? "Idle" : "Chamber";
+      document.documentElement.style.setProperty("--v29-state-col", isReady ? "#34d399" : isHeat ? "#ff823a" : "#f5f3ed");
+    }
+    if (axisMid) {
+      axisMid.textContent = setMatch ? "Target " + setMatch[0] + "°F" : "Drag to set";
+    }
+
+    // Floating Live Session Pill
     var showIsland = (isHeat || isReady || showBtnVis) && !sessOpen;
     island.classList.toggle("on", showIsland);
     island.classList.toggle("heat", isHeat);
     island.classList.toggle("ready", isReady);
     if (showIsland) {
       if (isHeat) {
-        islandTxt.textContent = "Heating · " + (numMatch ? numMatch[0] + "°" : "") + (setMatch ? " → " + setMatch[0] + "°" : "");
+        islandTxt.textContent = (numMatch ? numMatch[0] + "°" : "Heating") + (setMatch ? " → " + setMatch[0] + "°" : "");
       } else if (isReady) {
         var timer = rtimeTxt && rtimeTxt !== "--" ? " · " + rtimeTxt : "";
         islandTxt.textContent = "Ready" + timer;
@@ -756,27 +1005,27 @@ Nothing was changed — your Carta keeps the firmware it had.`+l,o("fwAgain").hi
     }
 
     if (!amb) return;
-    // If Light tab is active, let the 5-LED ceramic ring drive the aura color
     var sLed = $("s-led");
     if (sLed && sLed.classList.contains("on")) return;
 
-    var aura = "rgba(93,169,233,.20)", op = ".64", sc = "1";
-    liveCol = [93, 169, 233];
+    var aura = "rgba(78,168,222,.22)", op = ".68", sc = "1";
+    liveCol = [78, 168, 222];
     if (isReady) {
-      aura = "rgba(52,211,153,.28)"; op = ".92"; sc = "1.08";
+      aura = "rgba(52,211,153,.30)"; op = ".94"; sc = "1.08";
       liveCol = [52, 211, 153];
     } else if (isHeat || temp >= 400) {
-      if (temp >= 540) { aura = "rgba(240,82,82,.32)"; liveCol = [240, 82, 82]; }
-      else if (temp >= 505) { aura = "rgba(255,130,58,.32)"; liveCol = [255, 130, 58]; }
-      else { aura = "rgba(242,184,75,.30)"; liveCol = [242, 184, 75]; }
-      op = isHeat ? ".94" : ".76"; sc = isHeat ? "1.12" : "1.04";
+      if (temp >= 540) { aura = "rgba(240,82,82,.34)"; liveCol = [240, 82, 82]; }
+      else if (temp >= 505) { aura = "rgba(255,130,58,.34)"; liveCol = [255, 130, 58]; }
+      else { aura = "rgba(242,184,75,.32)"; liveCol = [242, 184, 75]; }
+      op = isHeat ? ".95" : ".78"; sc = isHeat ? "1.12" : "1.04";
     } else if (setMatch) {
       var st = parseInt(setMatch[0], 10);
-      if (st >= 540) { aura = "rgba(240,82,82,.24)"; liveCol = [240, 82, 82]; }
-      else if (st >= 510) { aura = "rgba(255,130,58,.24)"; liveCol = [255, 130, 58]; }
-      else if (st >= 490) { aura = "rgba(242,184,75,.22)"; liveCol = [242, 184, 75]; }
-      else { aura = "rgba(78,168,222,.24)"; liveCol = [78, 168, 222]; }
-      op = ".74";
+      if (st >= 550) { aura = "rgba(240,82,82,.26)"; liveCol = [240, 82, 82]; }
+      else if (st >= 525) { aura = "rgba(177,133,255,.26)"; liveCol = [177, 133, 255]; }
+      else if (st >= 505) { aura = "rgba(52,211,153,.24)"; liveCol = [52, 211, 153]; }
+      else if (st >= 488) { aura = "rgba(242,184,75,.24)"; liveCol = [242, 184, 75]; }
+      else { aura = "rgba(78,168,222,.26)"; liveCol = [78, 168, 222]; }
+      op = ".78";
     }
     amb.style.setProperty("--v27-aura", aura);
     amb.style.setProperty("--v27-aura-op", op);
@@ -793,7 +1042,7 @@ Nothing was changed — your Carta keeps the firmware it had.`+l,o("fwAgain").hi
   });
   syncTelemetry();
 
-  // Volumetric Thermal Particles Loop (runs only when Heat tab is active AND heating/ready)
+  // Volumetric Thermal Particles Loop (runs only on Heat while heating/ready)
   function tickParticles() {
     if (pCanvas && pCtx && !reduced) {
       var heatOn = $("s-heat") && $("s-heat").classList.contains("on");
@@ -807,13 +1056,13 @@ Nothing was changed — your Carta keeps the firmware it had.`+l,o("fwAgain").hi
         pCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
         pCtx.clearRect(0, 0, w, h);
 
-        if ((liveState === "heating" || liveState === "ready") && particles.length < 24 && Math.random() < 0.45) {
+        if ((liveState === "heating" || liveState === "ready") && particles.length < 26 && Math.random() < 0.48) {
           particles.push({
             x: w * (0.45 + Math.random() * 0.52),
-            y: h * (0.28 + Math.random() * 0.45),
-            vy: 14 + Math.random() * 20,
+            y: h * (0.24 + Math.random() * 0.46),
+            vy: 15 + Math.random() * 22,
             r: 1 + Math.random() * 1.6,
-            a: 0.42 + Math.random() * 0.34
+            a: 0.45 + Math.random() * 0.35
           });
         }
         for (var i = particles.length - 1; i >= 0; i--) {
@@ -832,7 +1081,7 @@ Nothing was changed — your Carta keeps the firmware it had.`+l,o("fwAgain").hi
   }
   requestAnimationFrame(tickParticles);
 
-  // 3. Connected Machined Preset Rail with Elastic Spring-Gliding Pill
+  // 3. Connected Machined Preset Rail with Elastic Bounce-Gliding Pill
   var presets = $("presets");
   var prePill = null;
   function syncPresetPill() {
@@ -914,7 +1163,7 @@ Nothing was changed — your Carta keeps the firmware it had.`+l,o("fwAgain").hi
   if (trip && sLed) {
     var rc = document.createElement("canvas");
     rc.className = "v27-ring-canvas";
-    rc.width = 488; rc.height = 488;
+    rc.width = 496; rc.height = 496;
     trip.appendChild(rc);
     trip.classList.add("v27-has-ring");
     var rctx = rc.getContext("2d");
@@ -959,9 +1208,9 @@ Nothing was changed — your Carta keeps the firmware it had.`+l,o("fwAgain").hi
           for (var ch = 0; ch < 3; ch++) curCols[k][ch] += (tgt[k][ch] - curCols[k][ch]) * lerp;
         }
         if (amb) {
-          amb.style.setProperty("--v27-aura", "rgba(" + Math.round(curCols[0][0]) + "," + Math.round(curCols[0][1]) + "," + Math.round(curCols[0][2]) + ",.26)");
-          amb.style.setProperty("--v27-aura-op", ".82");
-          amb.style.setProperty("--v27-aura-sc", "1.04");
+          amb.style.setProperty("--v27-aura", "rgba(" + Math.round(curCols[0][0]) + "," + Math.round(curCols[0][1]) + "," + Math.round(curCols[0][2]) + ",.28)");
+          amb.style.setProperty("--v27-aura-op", ".84");
+          amb.style.setProperty("--v27-aura-sc", "1.05");
         }
 
         var t = reduced ? 0 : now / 1000;
@@ -976,21 +1225,21 @@ Nothing was changed — your Carta keeps the firmware it had.`+l,o("fwAgain").hi
           var ang = rot + (i / 5) * Math.PI * 2;
           var c = curCols[i];
           var spark = pat === "sparkle" ? (0.45 + 0.55 * Math.pow(0.5 + 0.5 * Math.sin(t * 5.6 + i * 2.1), 3)) : 1;
-          var a = 0.55 * breathe * spark;
-          var gx = cx + Math.cos(ang) * 112, gy = cy + Math.sin(ang) * 112;
-          var gr = rctx.createRadialGradient(gx, gy, 10, gx, gy, 138);
+          var a = 0.56 * breathe * spark;
+          var gx = cx + Math.cos(ang) * 116, gy = cy + Math.sin(ang) * 116;
+          var gr = rctx.createRadialGradient(gx, gy, 10, gx, gy, 142);
           gr.addColorStop(0, "rgba(" + Math.round(c[0]) + "," + Math.round(c[1]) + "," + Math.round(c[2]) + "," + a.toFixed(3) + ")");
           gr.addColorStop(1, "rgba(" + Math.round(c[0]) + "," + Math.round(c[1]) + "," + Math.round(c[2]) + ",0)");
           rctx.fillStyle = gr;
           rctx.beginPath();
-          rctx.arc(gx, gy, 138, 0, Math.PI * 2);
+          rctx.arc(gx, gy, 142, 0, Math.PI * 2);
           rctx.fill();
         }
 
         rctx.save();
         rctx.translate(cx, cy);
         rctx.rotate(rot);
-        var segs = 110, radius = 124;
+        var segs = 116, radius = 126;
         for (var s = 0; s < segs; s++) {
           var frac = s / segs, fi = frac * 5, i0 = Math.floor(fi) % 5, i1 = (i0 + 1) % 5, mix = fi - Math.floor(fi);
           var c0 = curCols[i0], c1 = curCols[i1];
@@ -1001,29 +1250,28 @@ Nothing was changed — your Carta keeps the firmware it had.`+l,o("fwAgain").hi
           rctx.beginPath();
           rctx.arc(0, 0, radius, a0, a1);
           rctx.strokeStyle = "rgba(" + r + "," + g + "," + b + "," + (0.96 * breathe).toFixed(3) + ")";
-          rctx.lineWidth = 23;
+          rctx.lineWidth = 24;
           rctx.stroke();
         }
         rctx.restore();
 
-        // Brushed-obsidian inner ceramic core + specular metallic bevel
-        var core = rctx.createRadialGradient(cx - 26, cy - 30, 12, cx, cy, 110);
+        var core = rctx.createRadialGradient(cx - 26, cy - 30, 12, cx, cy, 112);
         core.addColorStop(0, "#232833");
         core.addColorStop(0.6, "#0f1218");
         core.addColorStop(1, "#07080b");
         rctx.fillStyle = core;
         rctx.beginPath();
-        rctx.arc(cx, cy, 105, 0, Math.PI * 2);
+        rctx.arc(cx, cy, 107, 0, Math.PI * 2);
         rctx.fill();
 
-        var rim = rctx.createLinearGradient(cx - 105, cy - 105, cx + 105, cy + 105);
+        var rim = rctx.createLinearGradient(cx - 107, cy - 107, cx + 107, cy + 107);
         rim.addColorStop(0, "rgba(255,255,255,.28)");
         rim.addColorStop(0.5, "rgba(255,255,255,.03)");
         rim.addColorStop(1, "rgba(255,255,255,.16)");
         rctx.strokeStyle = rim;
         rctx.lineWidth = 2.2;
         rctx.beginPath();
-        rctx.arc(cx, cy, 105, 0, Math.PI * 2);
+        rctx.arc(cx, cy, 107, 0, Math.PI * 2);
         rctx.stroke();
       }
       requestAnimationFrame(drawRing);
@@ -1031,11 +1279,40 @@ Nothing was changed — your Carta keeps the firmware it had.`+l,o("fwAgain").hi
     requestAnimationFrame(drawRing);
   }
 
-  // 6. Staggered Spring Bar Entrance when opening Log tab (#s-hist)
+  // 6. Log Tab: Staggered Bar Rise + Self-Drawing Thermal Sparklines on Recent Sessions
   var sHist = $("s-hist");
+  var hlist = $("hlist");
+  function decorateSparks() {
+    if (!hlist) return;
+    hlist.querySelectorAll(".glass.hist").forEach(function(row){
+      if (row.querySelector(".v29-spark")) return;
+      var dot = row.querySelector("i");
+      if (!dot) return; // empty state row
+      var col = dot.style.background || "#ff823a";
+      var txt = row.textContent || "";
+      var tm = txt.match(/(\d{3})°/);
+      var t = tm ? parseInt(tm[1], 10) : 515;
+      var peak = Math.max(4, Math.min(14, Math.round(14 - ((t - 460) / 110) * 10)));
+      var pts = "0,22 14,19 26," + (peak + 2) + " 46," + peak + " 62," + peak + " 72,15";
+      var svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      svg.setAttribute("class", "v29-spark");
+      svg.setAttribute("viewBox", "0 0 72 24");
+      svg.setAttribute("aria-hidden", "true");
+      var pl = document.createElementNS("http://www.w3.org/2000/svg", "polyline");
+      pl.setAttribute("stroke", col);
+      pl.setAttribute("points", pts);
+      svg.appendChild(pl);
+      row.appendChild(svg);
+    });
+  }
+  if (hlist) {
+    new MutationObserver(decorateSparks).observe(hlist, { childList: true, subtree: true });
+    decorateSparks();
+  }
   if (sHist && !reduced) {
     new MutationObserver(function(){
       if (sHist.classList.contains("on")) {
+        decorateSparks();
         sHist.classList.add("v28-enter");
         requestAnimationFrame(function(){
           requestAnimationFrame(function(){ sHist.classList.remove("v28-enter"); });
