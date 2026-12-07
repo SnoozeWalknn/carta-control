@@ -27,22 +27,53 @@ body:has(#dial.unset) #presets .pre.on{background:rgba(255,255,255,.04);border-c
 body:has(#dial.unset) #presets .pre.on b{color:var(--mut)}
 @media (prefers-reduced-motion:reduce){.screen,.ind,.roll,.dg,.sheet,.sheet>div,.toast,.amb,.pre,.chip,.tab,.bars div{transition-duration:.01ms!important;animation-duration:.01ms!important}}
 
-/* polish:v27 */
+/* polish:v28 — Obsidian Instrument v2 (Phone + PC) */
 :root{
   --stage:#08090b;--bg:#08090b;--glass:#111317;--glass2:#171a20;
-  --bd:rgba(255,255,255,.08);--hi:rgba(255,255,255,.11);
+  --bd:rgba(255,255,255,.08);--hi:rgba(255,255,255,.12);
   --fg:#f4f2ec;--mut:#9399a6;--acc:#ff823a;--acc2:#ffb85c;
-  --v27-ease:cubic-bezier(.22,1,.36,1);
+  --v28-ease:cubic-bezier(.22,1,.36,1);
+  --v28-bounce:cubic-bezier(.34,1.38,.64,1);
 }
 html,body{background:var(--bg)!important;color:var(--fg)!important}
 #phone{background:var(--bg)!important}
 #amb{
   background:radial-gradient(64% 58% at 50% 8%,var(--v27-aura,rgba(93,169,233,.20)),transparent 72%)!important;
-  opacity:var(--v27-aura-op,.68)!important;
+  opacity:var(--v27-aura-op,.70)!important;
   transform:translate3d(0,0,0) scale(var(--v27-aura-sc,1))!important;
-  transition:opacity 420ms var(--v27-ease),transform 420ms var(--v27-ease)!important;
+  transition:opacity 420ms var(--v28-ease),transform 420ms var(--v28-ease)!important;
   will-change:transform,opacity;
 }
+/* Floating Live Session Pill (Dynamic Island-style telemetry across all tabs) */
+.v28-island{
+  position:fixed;left:50%;top:max(10px,env(safe-area-inset-top));
+  transform:translate3d(-50%,-10px,0) scale(.86);
+  z-index:95;display:inline-flex;align-items:center;gap:9px;
+  padding:7px 14px;border-radius:999px;
+  background:rgba(8,9,12,.92);
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  border:1px solid rgba(255,255,255,.14);
+  box-shadow:0 12px 30px rgba(0,0,0,.55);
+  color:var(--fg);font-family:var(--disp);font-size:13px;font-weight:600;
+  font-variant-numeric:tabular-nums;letter-spacing:-.01em;
+  opacity:0;pointer-events:none;cursor:pointer;
+  transition:opacity 240ms var(--v28-ease),transform 340ms var(--v28-bounce),border-color 240ms ease;
+}
+body:has(#pcwin) .v28-island{top:34px}
+.v28-island.on{
+  opacity:1;pointer-events:auto;
+  transform:translate3d(-50%,0,0) scale(1);
+}
+.v28-island:active{transform:translate3d(-50%,0,0) scale(.96)}
+.v28-island i{
+  width:8px;height:8px;border-radius:50%;flex:none;
+  background:#34d399;box-shadow:0 0 10px rgba(52,211,153,.85);
+  transition:background 220ms ease,box-shadow 220ms ease;
+}
+.v28-island.heat i{background:#ff823a;box-shadow:0 0 12px rgba(255,130,58,.9)}
+.v28-island.heat{border-color:rgba(255,130,58,.38)}
+.v28-island.ready{border-color:rgba(52,211,153,.42)}
+
 /* Obsidian ceramic instrument surfaces */
 #s-heat #dial.hg-hero.c-graph,
 #s-led .lt-card,
@@ -88,33 +119,39 @@ html,body{background:var(--bg)!important;color:var(--fg)!important}
 }
 .v27-odo-reel{
   display:flex;flex-direction:column;transform:translate3d(0,0,0);
-  transition:transform 280ms var(--v27-ease);will-change:transform;
+  transition:transform 280ms var(--v28-ease);will-change:transform;
 }
 .v27-odo-reel span{display:block;height:1.04em;line-height:1.04em}
 .v27-odo-deg{font-size:.78em;margin-left:1px;color:var(--fg);opacity:.9}
 #s-heat #hgUnit{font-size:15px;font-weight:500;color:var(--mut);margin-left:2px}
-/* Interactive drag-to-set thermal graph + Ready harmonic ripple */
+/* Interactive drag-to-set thermal graph + Volumetric particles + Dual Ready shockwave */
 #s-heat #dial.hg-hero .hg-lens{
   position:relative!important;pointer-events:auto!important;
-  cursor:ns-resize;touch-action:none;border-radius:14px;
+  cursor:ns-resize;touch-action:none;border-radius:14px;overflow:hidden;
 }
-.v27-ready-ripple{
-  position:absolute;inset:0;border-radius:14px;pointer-events:none;
-  border:1.5px solid #34d399;opacity:0;transform:scale(.96);
+.v28-particles{
+  position:absolute;inset:0;width:100%;height:100%;
+  pointer-events:none;z-index:2;
 }
-.v27-ready-ripple.pulse{animation:v27ReadyWave 920ms var(--v27-ease) forwards}
+.v27-ready-ripple,.v28-ready-ripple2{
+  position:absolute;inset:0;border-radius:14px;pointer-events:none;z-index:3;
+  border:2px solid #34d399;opacity:0;transform:scale(.96);
+}
+.v27-ready-ripple.pulse{animation:v27ReadyWave 920ms var(--v28-ease) forwards}
+.v28-ready-ripple2.pulse{animation:v27ReadyWave 1240ms 150ms var(--v28-ease) forwards}
 @keyframes v27ReadyWave{
-  0%{opacity:.85;transform:scale(.97)}
-  100%{opacity:0;transform:scale(1.03)}
+  0%{opacity:.88;transform:scale(.96)}
+  100%{opacity:0;transform:scale(1.05)}
 }
 /* Tactile stepper micro-physics */
 #s-heat .lrow .mini,.stepbtn{
   background:var(--glass2)!important;border:1px solid rgba(255,255,255,.14)!important;
-  transition:transform 140ms var(--v27-ease),background 140ms ease,border-color 140ms ease!important;
+  transition:transform 140ms var(--v28-ease),background 140ms ease,border-color 140ms ease!important;
 }
+#s-heat .lrow .mini::before{display:none!important}
 #s-heat .lrow .mini:hover,.stepbtn:hover{background:#21252e!important;border-color:rgba(255,255,255,.26)!important}
-#s-heat .lrow .mini:active,.stepbtn:active{transform:scale(.90)!important}
-/* Connected machined preset rail with gliding pill indicator */
+#s-heat .lrow .mini:active,.stepbtn:active{transform:scale(.88)!important}
+/* Connected machined preset rail with elastic liquid-spring pill */
 #s-heat #presets.presets.seg{
   position:relative;display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));
   gap:2px!important;padding:4px!important;border-radius:16px;
@@ -125,51 +162,52 @@ html,body{background:var(--bg)!important;color:var(--fg)!important}
 }
 .v27-pre-pill{
   position:absolute;top:4px;left:4px;border-radius:12px;
-  background:var(--glass2);border:1px solid rgba(255,255,255,.16);
+  background:var(--glass2);border:1px solid rgba(255,255,255,.18);
   pointer-events:none;z-index:0;opacity:0;
-  transition:transform 240ms var(--v27-ease),width 240ms var(--v27-ease),height 240ms var(--v27-ease),opacity 180ms ease;
+  transition:transform 320ms var(--v28-bounce),width 260ms var(--v28-ease),height 260ms var(--v28-ease),opacity 180ms ease;
 }
 #s-heat #presets.presets.seg .pre:not(.up):not(.pm){
   position:relative;z-index:1;background:transparent!important;
   border-color:transparent!important;border-radius:12px;padding:9px 2px 8px!important;
-  transition:color 160ms ease,transform 140ms var(--v27-ease)!important;
+  transition:color 160ms ease,transform 150ms var(--v28-ease)!important;
 }
-#s-heat #presets.presets.seg .pre:not(.up):not(.pm):active{transform:scale(.96)}
-#s-heat #presets.presets.seg .pre:not(.up):not(.pm).on i{transform:scale(1.22)}
-#s-heat #presets.presets.seg .pre i{transition:transform 200ms var(--v27-ease)}
+#s-heat #presets.presets.seg .pre:not(.up):not(.pm):active{transform:scale(.95)}
+#s-heat #presets.presets.seg .pre:not(.up):not(.pm).on i{transform:scale(1.28)}
+#s-heat #presets.presets.seg .pre i{transition:transform 240ms var(--v28-bounce)}
 body:has(#dial.unset) .v27-pre-pill{opacity:0!important}
 /* Primary CTA crisp contrast & tactile press */
 #s-heat .cta,#s-heat #hconnect.prime,#s-heat #hconnect{
-  transition:transform 150ms var(--v27-ease),background 180ms ease,border-color 180ms ease!important;
+  transition:transform 150ms var(--v28-ease),background 180ms ease,border-color 180ms ease!important;
 }
-#s-heat .cta:active,#s-heat #hconnect:active{transform:scale(.985)}
-/* Floating obsidian pill dock */
+#s-heat .cta:active,#s-heat #hconnect:active{transform:scale(.98)}
+/* Floating obsidian pill dock with elastic bounce indicator */
 #tabs.tabs{
   background:rgba(17,19,23,.90)!important;
   backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
   border:1px solid rgba(255,255,255,.14)!important;
-  box-shadow:0 12px 32px rgba(0,0,0,.45)!important;
+  box-shadow:0 12px 32px rgba(0,0,0,.48)!important;
 }
 #tabs .ind{
-  background:var(--glass2)!important;border:1px solid rgba(255,255,255,.10);
-  transition:transform 240ms var(--v27-ease)!important;
+  background:var(--glass2)!important;border:1px solid rgba(255,255,255,.12);
+  transition:transform 300ms var(--v28-bounce)!important;
 }
-/* 60fps 5-LED Ceramic Ring on Light tab */
+/* 60fps Volumetric 5-LED Ceramic Ring on Light tab */
 #trip.v27-has-ring .halo,#trip.v27-has-ring .orb{opacity:0!important;pointer-events:none!important}
 .v27-ring-canvas{
   position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);
-  width:236px;height:236px;display:block;pointer-events:none;z-index:2;
+  width:244px;height:244px;display:block;pointer-events:none;z-index:2;
 }
-/* Log bar smooth spring rise */
-#s-hist.on #bars .bar,#s-hist.on #bars div{
-  transition:height 380ms var(--v27-ease),transform 380ms var(--v27-ease)!important;
+/* Log tab smooth staggered bar rise */
+#s-hist #bars>div,#s-hist #bars .bar{
+  transition:height 520ms var(--v28-ease),transform 520ms var(--v28-ease),opacity 340ms ease!important;
 }
+#s-hist.v28-enter #bars>div{transform:scaleY(.05);transform-origin:bottom;opacity:.4}
 /* Wide desktop comfort when PC window is enlarged or fullscreened */
 @media (min-width:760px){
   #phone{max-width:560px!important;margin:0 auto!important}
 }
 @media (prefers-reduced-motion:reduce){
-  .v27-odo-reel,.v27-pre-pill,.v27-ready-ripple,#amb,#tabs .ind{
+  .v27-odo-reel,.v27-pre-pill,.v27-ready-ripple,.v28-ready-ripple2,.v28-island,#amb,#tabs .ind{
     transition-duration:.01ms!important;animation-duration:.01ms!important;
   }
 }
@@ -584,7 +622,7 @@ Nothing was changed — your Carta keeps the firmware it had.`+l,o("fwAgain").hi
   var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var $ = function(id){ return document.getElementById(id); };
 
-  // 1. Kinetic Rolling Drum Odometer mirroring #hgNow (non-invasive: keeps #hgNow intact)
+  // 1. Kinetic Rolling Drum Odometer mirroring #hgNow (keeps #hgNow intact for accessibility/tests)
   var hgNow = $("hgNow");
   var odoEl = null, odoReels = [], lastVal = "";
   if (hgNow && hgNow.parentNode) {
@@ -636,63 +674,165 @@ Nothing was changed — your Carta keeps the firmware it had.`+l,o("fwAgain").hi
       }
     }
     renderOdo(hgNow.textContent);
-    new MutationObserver(function(){ renderOdo(hgNow.textContent); syncAura(); })
+    new MutationObserver(function(){ renderOdo(hgNow.textContent); syncTelemetry(); })
       .observe(hgNow, { childList: true, characterData: true, subtree: true });
   }
 
-  // 2. Dynamic Blackbody Thermal Aura + Ready Harmonic Ripple
+  // 2. Floating Live Session Telemetry Pill (Dynamic Island-style) + Dual Shockwave + Blackbody Aura
   var amb = $("amb");
   var lens = document.querySelector("#s-heat #dial.hg-hero .hg-lens");
-  var ripple = null;
+  var ripple1 = null, ripple2 = null, pCanvas = null, pCtx = null, particles = [];
   if (lens) {
-    ripple = document.createElement("div");
-    ripple.className = "v27-ready-ripple";
-    lens.appendChild(ripple);
+    pCanvas = document.createElement("canvas");
+    pCanvas.className = "v28-particles";
+    lens.appendChild(pCanvas);
+    pCtx = pCanvas.getContext("2d");
+
+    ripple1 = document.createElement("div");
+    ripple1.className = "v27-ready-ripple";
+    ripple2 = document.createElement("div");
+    ripple2.className = "v28-ready-ripple2";
+    lens.appendChild(ripple1);
+    lens.appendChild(ripple2);
   }
-  var wasReady = false;
-  function fireRipple() {
-    if (!ripple || reduced) return;
-    ripple.classList.remove("pulse");
-    void ripple.offsetWidth;
-    ripple.classList.add("pulse");
+
+  var island = document.createElement("button");
+  island.type = "button";
+  island.className = "v28-island";
+  island.setAttribute("aria-label", "Open active session");
+  island.innerHTML = '<i></i><span id="v28IslandTxt"></span>';
+  document.body.appendChild(island);
+  var islandTxt = island.querySelector("#v28IslandTxt");
+  island.addEventListener("click", function(){
+    var showBtn = $("sessShow");
+    if (showBtn && !showBtn.hidden) { showBtn.click(); return; }
+    var heatTab = document.querySelector('#tabs .tab[data-t="heat"]');
+    if (heatTab) heatTab.click();
+  });
+
+  var wasReady = false, liveState = "idle", liveCol = [255, 130, 58];
+  function fireShockwave() {
+    if (!ripple1 || !ripple2 || reduced) return;
+    [ripple1, ripple2].forEach(function(el){
+      el.classList.remove("pulse");
+      void el.offsetWidth;
+      el.classList.add("pulse");
+    });
   }
-  function syncAura() {
-    if (!amb) return;
-    var stTxt = (($("hstat") && $("hstat").textContent) || "") + " " + (($("sinfo") && $("sinfo").textContent) || "");
-    var isReady = /\bready\b/i.test(stTxt);
-    var isHeat = /\bheat/i.test(stTxt);
-    if (isReady && !wasReady) fireRipple();
+
+  function syncTelemetry() {
+    var hstatTxt = ($("hstat") && $("hstat").textContent) || "";
+    var sinfoTxt = ($("sinfo") && $("sinfo").textContent) || "";
+    var rsubTxt = ($("rsub") && $("rsub").textContent) || "";
+    var rtimeTxt = ($("rtime") && $("rtime").textContent) || "";
+    var sessOpen = $("s-sess") && $("s-sess").classList.contains("on");
+    var showBtnVis = $("sessShow") && !$("sessShow").hidden;
+    var combined = hstatTxt + " " + sinfoTxt + " " + rsubTxt;
+
+    var isReady = /\bready\b|\bremaining\b|\bleft\b/i.test(combined) && (showBtnVis || sessOpen || /\bready\b/i.test(hstatTxt));
+    var isHeat = /\bheating\b|\bwarming\b/i.test(combined) && !isReady;
+    if (isReady && !wasReady) fireShockwave();
     wasReady = isReady;
+    liveState = isReady ? "ready" : isHeat ? "heating" : "idle";
 
     var numMatch = (hgNow && hgNow.textContent || "").match(/\d+/);
     var setMatch = ($("hTempVal") && $("hTempVal").textContent || "").match(/\d+/);
     var temp = numMatch ? parseInt(numMatch[0], 10) : (setMatch ? parseInt(setMatch[0], 10) : 70);
-    var aura = "rgba(93,169,233,.20)", op = ".62", sc = "1";
-    if (isReady) { aura = "rgba(52,211,153,.26)"; op = ".90"; sc = "1.08"; }
-    else if (isHeat || temp >= 400) {
-      if (temp >= 540) aura = "rgba(240,82,82,.30)";
-      else if (temp >= 505) aura = "rgba(255,130,58,.30)";
-      else aura = "rgba(242,184,75,.28)";
-      op = isHeat ? ".92" : ".76"; sc = isHeat ? "1.12" : "1.04";
+
+    // Update Floating Live Session Pill when session is active and not already full-screen in #s-sess
+    var showIsland = (isHeat || isReady || showBtnVis) && !sessOpen;
+    island.classList.toggle("on", showIsland);
+    island.classList.toggle("heat", isHeat);
+    island.classList.toggle("ready", isReady);
+    if (showIsland) {
+      if (isHeat) {
+        islandTxt.textContent = "Heating · " + (numMatch ? numMatch[0] + "°" : "") + (setMatch ? " → " + setMatch[0] + "°" : "");
+      } else if (isReady) {
+        var timer = rtimeTxt && rtimeTxt !== "--" ? " · " + rtimeTxt : "";
+        islandTxt.textContent = "Ready" + timer;
+      } else {
+        islandTxt.textContent = "Session active";
+      }
+    }
+
+    if (!amb) return;
+    // If Light tab is active, let the 5-LED ceramic ring drive the aura color
+    var sLed = $("s-led");
+    if (sLed && sLed.classList.contains("on")) return;
+
+    var aura = "rgba(93,169,233,.20)", op = ".64", sc = "1";
+    liveCol = [93, 169, 233];
+    if (isReady) {
+      aura = "rgba(52,211,153,.28)"; op = ".92"; sc = "1.08";
+      liveCol = [52, 211, 153];
+    } else if (isHeat || temp >= 400) {
+      if (temp >= 540) { aura = "rgba(240,82,82,.32)"; liveCol = [240, 82, 82]; }
+      else if (temp >= 505) { aura = "rgba(255,130,58,.32)"; liveCol = [255, 130, 58]; }
+      else { aura = "rgba(242,184,75,.30)"; liveCol = [242, 184, 75]; }
+      op = isHeat ? ".94" : ".76"; sc = isHeat ? "1.12" : "1.04";
     } else if (setMatch) {
       var st = parseInt(setMatch[0], 10);
-      if (st >= 540) aura = "rgba(240,82,82,.24)";
-      else if (st >= 510) aura = "rgba(255,130,58,.24)";
-      else if (st >= 490) aura = "rgba(242,184,75,.22)";
-      else aura = "rgba(78,168,222,.24)";
-      op = ".72";
+      if (st >= 540) { aura = "rgba(240,82,82,.24)"; liveCol = [240, 82, 82]; }
+      else if (st >= 510) { aura = "rgba(255,130,58,.24)"; liveCol = [255, 130, 58]; }
+      else if (st >= 490) { aura = "rgba(242,184,75,.22)"; liveCol = [242, 184, 75]; }
+      else { aura = "rgba(78,168,222,.24)"; liveCol = [78, 168, 222]; }
+      op = ".74";
     }
     amb.style.setProperty("--v27-aura", aura);
     amb.style.setProperty("--v27-aura-op", op);
     amb.style.setProperty("--v27-aura-sc", sc);
   }
-  ["hstat", "hTempVal", "sinfo"].forEach(function(id){
-    var el = $(id);
-    if (el) new MutationObserver(syncAura).observe(el, { childList: true, characterData: true, subtree: true });
-  });
-  syncAura();
 
-  // 3. Connected Machined Preset Rail with Spring-Gliding Pill Indicator
+  ["hstat", "hTempVal", "sinfo", "rtime", "rsub"].forEach(function(id){
+    var el = $(id);
+    if (el) new MutationObserver(syncTelemetry).observe(el, { childList: true, characterData: true, subtree: true });
+  });
+  ["s-sess", "sessShow", "s-led", "s-heat"].forEach(function(id){
+    var el = $(id);
+    if (el) new MutationObserver(syncTelemetry).observe(el, { attributes: true, attributeFilter: ["class", "hidden"] });
+  });
+  syncTelemetry();
+
+  // Volumetric Thermal Particles Loop (runs only when Heat tab is active AND heating/ready)
+  function tickParticles() {
+    if (pCanvas && pCtx && !reduced) {
+      var heatOn = $("s-heat") && $("s-heat").classList.contains("on");
+      var w = lens.clientWidth, h = lens.clientHeight;
+      if (heatOn && w && h && (liveState === "heating" || liveState === "ready" || particles.length > 0)) {
+        var dpr = Math.min(2, window.devicePixelRatio || 1);
+        if (pCanvas.width !== Math.round(w * dpr) || pCanvas.height !== Math.round(h * dpr)) {
+          pCanvas.width = Math.round(w * dpr);
+          pCanvas.height = Math.round(h * dpr);
+        }
+        pCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        pCtx.clearRect(0, 0, w, h);
+
+        if ((liveState === "heating" || liveState === "ready") && particles.length < 24 && Math.random() < 0.45) {
+          particles.push({
+            x: w * (0.45 + Math.random() * 0.52),
+            y: h * (0.28 + Math.random() * 0.45),
+            vy: 14 + Math.random() * 20,
+            r: 1 + Math.random() * 1.6,
+            a: 0.42 + Math.random() * 0.34
+          });
+        }
+        for (var i = particles.length - 1; i >= 0; i--) {
+          var pt = particles[i];
+          pt.y -= pt.vy * 0.016;
+          pt.a *= 0.972;
+          if (pt.a < 0.02 || pt.y < 8) { particles.splice(i, 1); continue; }
+          pCtx.fillStyle = "rgba(" + liveCol[0] + "," + liveCol[1] + "," + liveCol[2] + "," + pt.a.toFixed(3) + ")";
+          pCtx.beginPath();
+          pCtx.arc(pt.x, pt.y, pt.r, 0, Math.PI * 2);
+          pCtx.fill();
+        }
+      }
+    }
+    requestAnimationFrame(tickParticles);
+  }
+  requestAnimationFrame(tickParticles);
+
+  // 3. Connected Machined Preset Rail with Elastic Spring-Gliding Pill
   var presets = $("presets");
   var prePill = null;
   function syncPresetPill() {
@@ -736,9 +876,8 @@ Nothing was changed — your Carta keeps the firmware it had.`+l,o("fwAgain").hi
       var curEl = $("hTempVal");
       var cur = curEl && /^\d+$/.test(curEl.textContent.trim()) ? parseInt(curEl.textContent.trim(), 10) : null;
       if (cur === null) {
-        // Initialize from closest preset first, then nudge
         var pres = document.querySelectorAll("#presets .pre:not(.up):not(.pm)");
-        if (pres.length) pres[2] ? pres[2].click() : pres[0].click();
+        if (pres.length) (pres[2] || pres[0]).click();
         cur = curEl && /^\d+$/.test(curEl.textContent.trim()) ? parseInt(curEl.textContent.trim(), 10) : 515;
       }
       var diff = desired - cur;
@@ -769,16 +908,17 @@ Nothing was changed — your Carta keeps the firmware it had.`+l,o("fwAgain").hi
     });
   }
 
-  // 5. 60fps 5-LED Brushed-Ceramic Ring Visualizer on Light Tab (#trip)
+  // 5. 60fps Volumetric 5-LED Ceramic Ring with Smooth Per-Frame RGB Lerp + Specular Metallic Bevel
   var trip = $("trip");
   var sLed = $("s-led");
   if (trip && sLed) {
     var rc = document.createElement("canvas");
     rc.className = "v27-ring-canvas";
-    rc.width = 472; rc.height = 472;
+    rc.width = 488; rc.height = 488;
     trip.appendChild(rc);
     trip.classList.add("v27-has-ring");
     var rctx = rc.getContext("2d");
+    var curCols = [[255,130,58],[255,130,58],[255,130,58],[255,130,58],[255,130,58]];
 
     function parseCol(str) {
       if (!str) return [255, 130, 58];
@@ -793,7 +933,7 @@ Nothing was changed — your Carta keeps the firmware it had.`+l,o("fwAgain").hi
       return [255, 130, 58];
     }
 
-    function readRingState() {
+    function readTargetRing() {
       var cs = getComputedStyle(trip);
       var cols = [];
       for (var i = 0; i < 5; i++) {
@@ -812,64 +952,96 @@ Nothing was changed — your Carta keeps the firmware it had.`+l,o("fwAgain").hi
 
     function drawRing(now) {
       if (sLed.classList.contains("on")) {
-        var st = readRingState();
-        var cols = st.cols, pat = st.pat;
+        var st = readTargetRing();
+        var tgt = st.cols, pat = st.pat;
+        var lerp = reduced ? 1 : 0.11;
+        for (var k = 0; k < 5; k++) {
+          for (var ch = 0; ch < 3; ch++) curCols[k][ch] += (tgt[k][ch] - curCols[k][ch]) * lerp;
+        }
+        if (amb) {
+          amb.style.setProperty("--v27-aura", "rgba(" + Math.round(curCols[0][0]) + "," + Math.round(curCols[0][1]) + "," + Math.round(curCols[0][2]) + ",.26)");
+          amb.style.setProperty("--v27-aura-op", ".82");
+          amb.style.setProperty("--v27-aura-sc", "1.04");
+        }
+
         var t = reduced ? 0 : now / 1000;
         var w = rc.width, h = rc.height, cx = w / 2, cy = h / 2;
         rctx.clearRect(0, 0, w, h);
 
-        var rot = pat === "flow" ? t * 0.85 : pat === "sparkle" ? t * 1.35 : 0;
-        var breathe = pat === "breathe" ? 0.50 + 0.50 * (0.5 + 0.5 * Math.sin(t * 2.1))
-          : pat === "pulse" ? 0.34 + 0.66 * Math.pow(0.5 + 0.5 * Math.sin(t * 4.2), 3) : 1;
+        var rot = pat === "flow" ? t * 0.92 : pat === "sparkle" ? t * 1.42 : pat === "static" ? 0 : t * 0.25;
+        var breathe = pat === "breathe" ? 0.52 + 0.48 * (0.5 + 0.5 * Math.sin(t * 2.2))
+          : pat === "pulse" ? 0.36 + 0.64 * Math.pow(0.5 + 0.5 * Math.sin(t * 4.3), 3) : 1;
 
         for (var i = 0; i < 5; i++) {
           var ang = rot + (i / 5) * Math.PI * 2;
-          var c = cols[i];
-          var spark = pat === "sparkle" ? (0.42 + 0.58 * Math.pow(0.5 + 0.5 * Math.sin(t * 5.2 + i * 2.1), 4)) : 1;
-          var a = 0.52 * breathe * spark;
-          var gx = cx + Math.cos(ang) * 106, gy = cy + Math.sin(ang) * 106;
-          var gr = rctx.createRadialGradient(gx, gy, 8, gx, gy, 130);
-          gr.addColorStop(0, "rgba(" + c[0] + "," + c[1] + "," + c[2] + "," + a + ")");
-          gr.addColorStop(1, "rgba(" + c[0] + "," + c[1] + "," + c[2] + ",0)");
+          var c = curCols[i];
+          var spark = pat === "sparkle" ? (0.45 + 0.55 * Math.pow(0.5 + 0.5 * Math.sin(t * 5.6 + i * 2.1), 3)) : 1;
+          var a = 0.55 * breathe * spark;
+          var gx = cx + Math.cos(ang) * 112, gy = cy + Math.sin(ang) * 112;
+          var gr = rctx.createRadialGradient(gx, gy, 10, gx, gy, 138);
+          gr.addColorStop(0, "rgba(" + Math.round(c[0]) + "," + Math.round(c[1]) + "," + Math.round(c[2]) + "," + a.toFixed(3) + ")");
+          gr.addColorStop(1, "rgba(" + Math.round(c[0]) + "," + Math.round(c[1]) + "," + Math.round(c[2]) + ",0)");
           rctx.fillStyle = gr;
           rctx.beginPath();
-          rctx.arc(gx, gy, 130, 0, Math.PI * 2);
+          rctx.arc(gx, gy, 138, 0, Math.PI * 2);
           rctx.fill();
         }
 
         rctx.save();
         rctx.translate(cx, cy);
         rctx.rotate(rot);
-        var segs = 100, radius = 120;
+        var segs = 110, radius = 124;
         for (var s = 0; s < segs; s++) {
           var frac = s / segs, fi = frac * 5, i0 = Math.floor(fi) % 5, i1 = (i0 + 1) % 5, mix = fi - Math.floor(fi);
-          var c0 = cols[i0], c1 = cols[i1];
+          var c0 = curCols[i0], c1 = curCols[i1];
           var r = Math.round(c0[0] + (c1[0] - c0[0]) * mix);
           var g = Math.round(c0[1] + (c1[1] - c0[1]) * mix);
           var b = Math.round(c0[2] + (c1[2] - c0[2]) * mix);
           var a0 = frac * Math.PI * 2, a1 = a0 + (Math.PI * 2) / segs + 0.02;
           rctx.beginPath();
           rctx.arc(0, 0, radius, a0, a1);
-          rctx.strokeStyle = "rgba(" + r + "," + g + "," + b + "," + (0.94 * breathe) + ")";
-          rctx.lineWidth = 22;
+          rctx.strokeStyle = "rgba(" + r + "," + g + "," + b + "," + (0.96 * breathe).toFixed(3) + ")";
+          rctx.lineWidth = 23;
           rctx.stroke();
         }
         rctx.restore();
 
-        var core = rctx.createRadialGradient(cx - 22, cy - 26, 12, cx, cy, 104);
-        core.addColorStop(0, "#1e222b");
-        core.addColorStop(1, "#090b0f");
+        // Brushed-obsidian inner ceramic core + specular metallic bevel
+        var core = rctx.createRadialGradient(cx - 26, cy - 30, 12, cx, cy, 110);
+        core.addColorStop(0, "#232833");
+        core.addColorStop(0.6, "#0f1218");
+        core.addColorStop(1, "#07080b");
         rctx.fillStyle = core;
         rctx.beginPath();
-        rctx.arc(cx, cy, 102, 0, Math.PI * 2);
+        rctx.arc(cx, cy, 105, 0, Math.PI * 2);
         rctx.fill();
-        rctx.strokeStyle = "rgba(255,255,255,.12)";
-        rctx.lineWidth = 2;
+
+        var rim = rctx.createLinearGradient(cx - 105, cy - 105, cx + 105, cy + 105);
+        rim.addColorStop(0, "rgba(255,255,255,.28)");
+        rim.addColorStop(0.5, "rgba(255,255,255,.03)");
+        rim.addColorStop(1, "rgba(255,255,255,.16)");
+        rctx.strokeStyle = rim;
+        rctx.lineWidth = 2.2;
+        rctx.beginPath();
+        rctx.arc(cx, cy, 105, 0, Math.PI * 2);
         rctx.stroke();
       }
       requestAnimationFrame(drawRing);
     }
     requestAnimationFrame(drawRing);
+  }
+
+  // 6. Staggered Spring Bar Entrance when opening Log tab (#s-hist)
+  var sHist = $("s-hist");
+  if (sHist && !reduced) {
+    new MutationObserver(function(){
+      if (sHist.classList.contains("on")) {
+        sHist.classList.add("v28-enter");
+        requestAnimationFrame(function(){
+          requestAnimationFrame(function(){ sHist.classList.remove("v28-enter"); });
+        });
+      }
+    }).observe(sHist, { attributes: true, attributeFilter: ["class"] });
   }
 })();
 </script>
